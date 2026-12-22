@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>باك المغرب — دروس وملخصات وامتحانات وطنية مصححة</title>
+  <meta name="description" content="منصة تعليمية تفاعلية لطلبة الثانية باكالوريا بالمغرب: ملخصات ودروس الرياضيات، الفيزياء والكيمياء، علوم الحياة والأرض، الفلسفة، والإنجليزية مع نماذج امتحانات وطنية وتصحيح مفصل." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f6f8fb;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f0f4f8;
+      --card-border: #e5eaf1;
+      --border: #d5dde7;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #0f172a;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #0f766e;
+      --link: #1d4ed8;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --chart-1: #1d4ed8;
+      --chart-2: #0284c7;
+      --chart-3: #15803d;
+      --chart-4: #b45309;
+      --chart-5: #be185d;
+      --chart-6: #4338ca;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #111827;
+        --card: #111827;
+        --sidebar: #0f172a;
+        --card-border: #1e293b;
+        --border: #334155;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --code-foreground: #e2e8f0;
+        --primary: #60a5fa;
+        --primary-foreground: #0b1120;
+        --secondary: #1e293b;
+        --secondary-foreground: #e2e8f0;
+        --accent: #2dd4bf;
+        --link: #60a5fa;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #60a5fa;
+        --chart-2: #38bdf8;
+        --chart-3: #4ade80;
+        --chart-4: #fbbf24;
+        --chart-5: #f472b6;
+        --chart-6: #818cf8;
+      }
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: "Segoe UI", "Tahoma", "Noto Sans Arabic", "Geeza Pro", system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+    }
+    .math-box {
+      direction: ltr;
+      text-align: left;
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, monospace;
+      font-variant-numeric: tabular-nums;
+      unicode-bidi: isolate;
+    }
+    .ltr-block {
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.3em 0.12em;
+    }
+    .frac > span:last-child {
+      padding: 0.12em 0.3em 0;
+    }
+    .tab-scroll::-webkit-scrollbar {
+      height: 4px;
+    }
+    .tab-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .subject-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .subject-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+      .print-area { border: none !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-3 h-16">
+        <!-- Brand -->
+        <button id="brandBtn" onclick="navigate('home')" class="flex items-center gap-2.5 text-right focus:outline-none min-w-0 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-base shrink-0 shadow-sm">
+            باك
+          </div>
+          <div class="leading-tight hidden sm:block">
+            <div class="font-bold text-base tracking-tight text-[var(--foreground)]">منصة باك المغرب</div>
+            <div class="text-xs text-[var(--muted-foreground)]">الثانية باكالوريا • دروس وامتحانات</div>
+          </div>
+        </button>
+
+        <!-- Primary Navigation (Desktop) -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="التنقل الرئيسي">
+          <button data-nav="home" onclick="navigate('home')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">الرئيسية</button>
+          <button data-nav="lessons" onclick="navigate('lessons')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">الدروس والملخصات</button>
+          <button data-nav="exams" onclick="navigate('exams')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">الامتحانات الوطنية</button>
+          <button data-nav="quiz" onclick="navigate('quiz')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">اختبار سريع</button>
+          <button data-nav="bookmarks" onclick="navigate('bookmarks')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors">المفضلة (<span id="bookmarkCountNav">0</span>)</button>
+        </nav>
+
+        <!-- Quick Actions: Pomodoro + Mobile Menu -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="pomodoroToggle" onclick="togglePomodoroPanel()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-colors" title="مؤقت التركيز للمراجعة">
+            <span>⏱</span>
+            <span id="pomoHeaderTime" class="tabular-nums font-mono">25:00</span>
+          </button>
+          <button id="mobileSearchToggle" onclick="toggleSearchModal()" class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors" title="بحث سريع" aria-label="بحث سريع">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Scrollable Tabs -->
+      <div class="flex md:hidden items-center gap-1.5 overflow-x-auto tab-scroll pb-2.5 pt-0.5 whitespace-nowrap">
+        <button data-nav="home" onclick="navigate('home')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0">الرئيسية</button>
+        <button data-nav="lessons" onclick="navigate('lessons')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0">الدروس والملخصات</button>
+        <button data-nav="exams" onclick="navigate('exams')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0">الامتحانات والتصحيح</button>
+        <button data-nav="quiz" onclick="navigate('quiz')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0">اختبار سريع</button>
+        <button data-nav="bookmarks" onclick="navigate('bookmarks')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0">المفضلة</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pomodoro Floating Drawer -->
+  <div id="pomodoroPanel" class="hidden fixed top-20 left-4 z-40 w-72 max-w-[calc(100vw-2rem)] rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-xl p-4 fade-in no-print">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="font-bold text-sm text-[var(--foreground)]">مؤقت التركيز (بومودورو)</h3>
+      <button onclick="togglePomodoroPanel()" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-lg leading-none" aria-label="إغلاق">×</button>
+    </div>
+    <div class="flex gap-1.5 mb-3">
+      <button onclick="setPomoMode('study')" id="pomoModeStudy" class="flex-1 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">مراجعة (25 د)</button>
+      <button onclick="setPomoMode('short')" id="pomoModeShort" class="flex-1 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">استراحة (5 د)</button>
+      <button onclick="setPomoMode('long')" id="pomoModeLong" class="flex-1 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">طويلة (15 د)</button>
+    </div>
+    <div class="text-center py-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] mb-3">
+      <div id="pomoDisplay" class="text-3xl font-bold font-mono tabular-nums text-[var(--foreground)]">25:00</div>
+      <div id="pomoStatusText" class="text-xs text-[var(--muted-foreground)] mt-1">جاهز لبدء جلسة تركيز</div>
+    </div>
+    <div class="flex gap-2">
+      <button id="pomoStartBtn" onclick="togglePomoTimer()" class="flex-1 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">ابدأ</button>
+      <button onclick="resetPomoTimer()" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">إعادة</button>
+    </div>
+  </div>
+
+  <!-- Global Quick Search Modal -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-start justify-center p-4 pt-16 sm:pt-24 no-print" onclick="if(event.target===this) toggleSearchModal()">
+    <div class="w-full max-w-2xl rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl overflow-hidden fade-in">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-[var(--border)]">
+        <svg class="w-5 h-5 text-[var(--muted-foreground)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="globalSearchInput" type="text" oninput="runGlobalSearch(this.value)" placeholder="ابحث عن درس، قاعدة، فيلسوف، امتحان، أو كلمة مفتاحية..." class="flex-1 bg-transparent text-sm text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none" />
+        <button onclick="toggleSearchModal()" class="text-xs px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">إغلاق</button>
+      </div>
+      <div id="globalSearchResults" class="max-h-96 overflow-y-auto p-3 space-y-1.5">
+        <p class="text-xs text-[var(--muted-foreground)] text-center py-6">اكتب مثلاً: "الأعداد العقدية"، "النيوترون"، "كانط"، "ATP"، "Passive Voice"...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 min-h-[75vh]">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="space-y-8 fade-in">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+        <div class="max-w-3xl space-y-4 relative z-10">
+          <div class="inline-flex items-center gap-2 text-xs font-medium text-[var(--primary)] bg-[var(--primary)]/10 px-3 py-1 rounded-full">
+            <span>الموسم الدراسي للثانية باكالوريا — المغرب</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-snug text-[var(--foreground)]">
+            دليلك الشامل لدروس وملخصات وامتحانات البكالوريا بالمغرب
+          </h1>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
+            كل ما تحتاجه للاستعداد للامتحان الوطني الموحد في مكان واحد: ملخصات مركزة، علاقات وقواعد أساسية، منهجيات الإجابة، مواقف الفلاسفة، ونماذج امتحانات وطنية مرفقة بالتصحيح المفصل خطوة بخطوة.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="navigate('lessons')" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition-opacity shadow-sm">
+              تصفح الدروس والملخصات
+            </button>
+            <button onclick="navigate('exams')" class="px-5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-sm font-semibold hover:border-[var(--primary)] transition-colors">
+              الامتحانات الوطنية والتصحيح
+            </button>
+            <button onclick="navigate('quiz')" class="px-5 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-sm font-semibold hover:opacity-90 transition-opacity">
+              اختبر معلوماتك الآن
+            </button>
+          </div>
+        </div>
+
+        <!-- Subtle Progress Summary Bar -->
+        <div class="mt-8 pt-6 border-t border-[var(--card-border)] grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">الدروس والملخصات</div>
+            <div id="statTotalLessons" class="text-xl sm:text-2xl font-bold text-[var(--foreground)] tabular-nums">0</div>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">الامتحانات المصححة</div>
+            <div id="statTotalExams" class="text-xl sm:text-2xl font-bold text-[var(--foreground)] tabular-nums">0</div>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">أسئلة المراجعة السريعة</div>
+            <div id="statTotalQuiz" class="text-xl sm:text-2xl font-bold text-[var(--foreground)] tabular-nums">0</div>
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)] flex items-center justify-between">
+              <span>نسبة إنجازك</span>
+              <span id="statProgressPct" class="font-bold text-[var(--primary)] tabular-nums">0%</span>
+            </div>
+            <div class="h-2 rounded-full bg-[var(--background)] border border-[var(--card-border)] overflow-hidden mt-2">
+              <div id="statProgressBar" class="h-full bg-[var(--primary)] rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subjects Grid -->
+      <div class="space-y-4">
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-[var(--foreground)]">المواد الدراسية</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">اختر المادة للوصول المباشر إلى ملخصات الدروس والامتحانات</p>
+          </div>
+        </div>
+        <div id="homeSubjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Featured Study Tips & Methodology -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
+          <h3 class="font-bold text-base text-[var(--foreground)]">أفضل طريقة لاستغلال المنصة قبل الامتحان</h3>
+          <ul class="space-y-2 text-sm text-[var(--muted-foreground)] list-disc list-inside leading-relaxed">
+            <li>ابدأ بقراءة <strong class="text-[var(--foreground)]">الملخص المركز والقواعد</strong> ثم طبّق التمرين المدمج قبل كشف الحل.</li>
+            <li>علّم كل درس تفهمه بزر <strong class="text-[var(--foreground)]">«تم الإتقان»</strong> لمتابعة تقدمك الفعلي في كل مادة.</li>
+            <li>احفظ الدروس التي تحتاج مراجعة إضافية في <strong class="text-[var(--foreground)]">المفضلة</strong> لتعود إليها ليلة الامتحان.</li>
+            <li>تدرب على <strong class="text-[var(--foreground)]">الامتحانات الوطنية</strong> باستخدام مؤقت التركيز ولا تُظهر التصحيح إلا بعد المحاولة.</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
+          <h3 class="font-bold text-base text-[var(--foreground)]">توزيع المعاملات (نموذج مسلك العلوم الفيزيائية / ع.ح.أ)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-right border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 font-semibold">المادة</th>
+                  <th class="py-2 font-semibold">مسلك ع.ف (PC)</th>
+                  <th class="py-2 font-semibold">مسلك ع.ح.أ (SVT)</th>
+                  <th class="py-2 font-semibold">المدة</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr><td class="py-2 font-medium">الرياضيات</td><td class="py-2 tabular-nums">7</td><td class="py-2 tabular-nums">7</td><td class="py-2 tabular-nums">3 ساعات</td></tr>
+                <tr><td class="py-2 font-medium">الفيزياء والكيمياء</td><td class="py-2 tabular-nums">7</td><td class="py-2 tabular-nums">5</td><td class="py-2 tabular-nums">3 ساعات</td></tr>
+                <tr><td class="py-2 font-medium">علوم الحياة والأرض</td><td class="py-2 tabular-nums">5</td><td class="py-2 tabular-nums">7</td><td class="py-2 tabular-nums">3 ساعات</td></tr>
+                <tr><td class="py-2 font-medium">الفلسفة</td><td class="py-2 tabular-nums">2</td><td class="py-2 tabular-nums">2</td><td class="py-2 tabular-nums">2 ساعات</td></tr>
+                <tr><td class="py-2 font-medium">اللغة الإنجليزية</td><td class="py-2 tabular-nums">2</td><td class="py-2 tabular-nums">2</td><td class="py-2 tabular-nums">2 ساعات</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">تنبيه: قد تختلف المعاملات لمسلكي العلوم الرياضية أو الآداب والعلوم الإنسانية حسب التخصص.</p>
+        </div>
+      </div>
+
+      <!-- Recent Exams Preview -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xl font-bold text-[var(--foreground)]">أحدث نماذج الامتحانات المصححة</h2>
+          <button onclick="navigate('exams')" class="text-xs sm:text-sm font-medium text-[var(--link)] hover:underline">عرض الكل ←</button>
+        </div>
+        <div id="homeExamsPreview" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== LESSONS VIEW ==================== -->
+    <section id="view-lessons" class="hidden space-y-5 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-bold text-[var(--foreground)]">الدروس والملخصات</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">ملخصات منظمة، قواعد أساسية، وأمثلة تطبيقية محلولة لجميع المواد الخمس</p>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <input id="lessonSearchInput" type="text" oninput="renderLessonsList()" placeholder="تصفية الدروس..." class="w-full px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+      </div>
+
+      <!-- Subject Filter Pills -->
+      <div id="lessonSubjectTabs" class="flex items-center gap-2 overflow-x-auto tab-scroll pb-1 whitespace-nowrap"></div>
+
+      <!-- Lessons List + Detail Area -->
+      <div id="lessonsMasterView" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Single Lesson Detail Reader -->
+      <div id="lessonDetailView" class="hidden space-y-4 fade-in"></div>
+    </section>
+
+    <!-- ==================== EXAMS VIEW ==================== -->
+    <section id="view-exams" class="hidden space-y-5 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-bold text-[var(--foreground)]">الامتحانات الوطنية مع التصحيح</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">نماذج تدريبية محاكية للامتحان الوطني الموحد بالمغرب مع تصحيح مفصل وسلم تنقيط</p>
+        </div>
+        <select id="examYearFilter" onchange="renderExamsList()" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] w-full sm:w-auto">
+          <option value="all">جميع السنوات والدورات</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+        </select>
+      </div>
+
+      <!-- Subject Filter Pills -->
+      <div id="examSubjectTabs" class="flex items-center gap-2 overflow-x-auto tab-scroll pb-1 whitespace-nowrap"></div>
+
+      <!-- Info Banner -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] px-4 py-3 text-xs text-[var(--muted-foreground)] flex items-start gap-2.5">
+        <span class="text-base leading-none shrink-0">ℹ️</span>
+        <p>هذه الامتحانات عبارة عن <strong class="text-[var(--foreground)]">نماذج تدريبية محاكية</strong> مبنية وفق الأطر المرجعية للامتحان الوطني الموحد بالثانية باكالوريا بالمغرب. حاول حل كل تمرين بنفسك قبل الضغط على زر «إظهار التصحيح».</p>
+      </div>
+
+      <!-- Exams Grid -->
+      <div id="examsMasterView" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Single Exam Reader -->
+      <div id="examDetailView" class="hidden space-y-4 fade-in"></div>
+    </section>
+
+    <!-- ==================== QUIZ VIEW ==================== -->
+    <section id="view-quiz" class="hidden space-y-5 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-bold text-[var(--foreground)]">اختبار المراجعة السريعة</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">أسئلة اختيار من متعدد في المواد الخمس لتثبيت المفاهيم الأساسية قبل الامتحان</p>
+        </div>
+        <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium hover:border-[var(--primary)] self-start sm:self-auto">
+          إعادة الاختبار من جديد
+        </button>
+      </div>
+
+      <div id="quizSubjectTabs" class="flex items-center gap-2 overflow-x-auto tab-scroll pb-1 whitespace-nowrap"></div>
+
+      <div class="max-w-3xl mx-auto">
+        <div id="quizContainer" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-7 space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== BOOKMARKS VIEW ==================== -->
+    <section id="view-bookmarks" class="hidden space-y-5 fade-in">
+      <div>
+        <h1 class="text-2xl font-bold text-[var(--foreground)]">الدروس المحفوظة في المفضلة</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">قائمتك الشخصية للدروس والملخصات المهمة للمراجعة السريعة (محفوظة تلقائياً في متصفحك)</p>
+      </div>
+      <div id="bookmarksList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--border)] bg-[var(--card)] mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+      <div>© 2026 منصة باك المغرب التعليمية — جميع الملخصات والتمارين منظمة وفق المنهاج المغربي للثانية باكالوريا</div>
+      <div class="flex items-center gap-4">
+        <button onclick="resetAllProgress()" class="hover:text-[var(--error)] transition-colors">مسح سجل التقدم</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[var(--foreground)] text-[var(--background)] text-xs font-medium shadow-xl transition-opacity"></div>
+
+  <script>
+    // =========================================================
+    // DATA: SUBJECTS
+    // =========================================================
+    const SUBJECTS = [
+      {
+        id: 'math',
+        name: 'الرياضيات',
+        sub: 'Mathématiques',
+        icon: '∑',
+        coeff: 'المعامل: 7 (ع.ف / ع.ح.أ)',
+        colorVar: '--chart-1',
+        desc: 'النهايات والاتصال، الاشتقاق ودراسة الدوال، المتتاليات، اللوغاريتم والأسي، الأعداد العقدية، التكامل والاحتمالات.'
+      },
+      {
+        id: 'pc',
+        name: 'الفيزياء والكيمياء',
+        sub: 'Physique-Chimie',
+        icon: '⚛',
+        coeff: 'المعامل: 7 (ع.ف) | 5 (ع.ح.أ)',
+        colorVar: '--chart-2',
+        desc: 'الموجات، التحولات النووية، الكهرباء (RC/RL/RLC)، الميكانيك وقوانين نيوتن، التتبع الزمني والمعايرة والأعمدة.'
+      },
+      {
+        id: 'svt',
+        name: 'علوم الحياة والأرض',
+        sub: 'SVT',
+        icon: '🧬',
+        coeff: 'المعامل: 7 (ع.ح.أ) | 5 (ع.ف)',
+        colorVar: '--chart-3',
+        desc: 'استهلاك المادة العضوية (ATP)، الخبر الوراثي، نقل الخبر الوراثي والوراثة البشرية، علم المناعة، الجيولوجيا الباطنية.'
+      },
+      {
+        id: 'philo',
+        name: 'الفلسفة',
+        sub: 'Philosophie',
+        icon: '⚖',
+        coeff: 'المعامل: 2',
+        colorVar: '--chart-4',
+        desc: 'المجزوءات الأربع (الوضع البشري، المعرفة، السياسة، الأخلاق)، مواقف الفلاسفة، ومنهجيات النص والسؤال والقولة.'
+      },
+      {
+        id: 'eng',
+        name: 'اللغة الإنجليزية',
+        sub: 'English',
+        icon: 'Aa',
+        coeff: 'المعامل: 2',
+        colorVar: '--chart-5',
+        desc: 'Grammar, Vocabulary (10 Bac Units), Functions, Reading Comprehension, and Ready Writing Templates.'
+      }
+    ];
+
+    // =========================================================
+    // DATA: LESSONS & SUMMARIES
+    // =========================================================
+    const LESSONS = [
+      // ----------------- MATH -----------------
+      {
+        id: 'math-limits',
+        subject: 'math',
+        title: 'النهايات والاتصال والدالة العكسية',
+        tag: 'التحليل • الدرس 1',
+        duration: '20 دقيقة',
+        summary: 'قواعد الاتصال في نقطة وعلى مجال، مبرهنة القيم الوسيطية (TVI)، شروط وجود الدالة العكسية، ودالة الجذر من الرتبة n.',
+        objectives: [
+          'إثبات اتصال دالة في نقطة أو على مجال باستعمال النهايات أو مركب دوال متصلة.',
+          'تطبيق مبرهنة القيم الوسيطية لإثبات وجود حل وحيد للمعادلة f(x) = 0.',
+          'تحديد مجال تعريف ورتابة وصورة مجال بالدالة العكسية f⁻¹.'
+        ],
+        sections: [
+          {
+            heading: '1. الاتصال في نقطة ومبرهنة القيم الوسيطية (TVI)',
+            html: `
+              <p class="mb-2">تكون الدالة <strong>f</strong> متصلة في <strong>x₀</strong> إذا وفقط إذا كان:</p>
+              <div class="math-box p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] my-2 text-sm">
+                lim<sub>x→x₀</sub> f(x) = f(x₀) &nbsp;&nbsp; ⟺ &nbsp;&nbsp; lim<sub>x→x₀⁺</sub> f(x) = lim<sub>x→x₀⁻</sub> f(x) = f(x₀)
+              </div>
+              <p class="mt-3 mb-2"><strong>مبرهنة القيم الوسيطية (TVI):</strong> لإثبات أن المعادلة <span class="math-box">f(x) = 0</span> تقبل حلاً وحيداً <span class="math-box">α ∈ ]a, b[</span> نتحقق من 3 شروط:</p>
+              <ul class="list-disc list-inside space-y-1 text-sm">
+                <li><strong>f</strong> متصلة على المجال <strong>[a, b]</strong>.</li>
+                <li><strong>f</strong> رتيبة قطعا على المجال <strong>[a, b]</strong> (تزايدية قطعا أو تناقصية قطعا).</li>
+                <li><span class="math-box">f(a) × f(b) &lt; 0</span> (أي أن الصفر محصور بين صورتي الطرفين).</li>
+              </ul>
+            `
+          },
+          {
+            heading: '2. الدالة العكسية ودالة الجذر من الرتبة n',
+            html: `
+              <p class="mb-2">إذا كانت <strong>f</strong> متصلة ورتيبة قطعا على مجال <strong>I</strong>، فإنها تقبل دالة عكسية <strong>f⁻¹</strong> معرفة على <strong>J = f(I)</strong> بحيث:</p>
+              <div class="math-box p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] my-2 text-sm space-y-1">
+                <div>f⁻¹(y) = x &nbsp;⟺&nbsp; f(x) = y &nbsp;&nbsp;(x ∈ I, y ∈ J)</div>
+                <div>f(f⁻¹(y)) = y &nbsp; و &nbsp; f⁻¹(f(x)) = x</div>
+                <div>(f⁻¹)'(y₀) = <span class="frac"><span>1</span><span>f'(x₀)</span></span> &nbsp; بشرط &nbsp; f'(x₀) ≠ 0</div>
+              </div>
+              <p class="text-sm mt-2">بيانياً: المنحنيان <span class="math-box">(C<sub>f</sub>)</span> و <span class="math-box">(C<sub>f⁻¹</sub>)</span> متماثلان بالنسبة للمنصف الأول <span class="math-box">(y = x)</span>.</p>
+            `
+          }
+        ],
+        mistakes: [
+          'نسيان شرط "الرتابة القطعية" عند إثبات وحدانية الحل بمبرهنة القيم الوسيطية.',
+          'عدم التحقق من كون f(x₀) معرفة ومنتمية لـ D_f عند دراسة الاتصال.'
+        ],
+        exercise: {
+          q: 'لتكن f(x) = x³ + x - 3 على المجال [1, 2]. بيّن أن المعادلة f(x) = 0 تقبل حلاً وحيداً α في ]1, 2[.',
+          a: `
+            <p>1) <strong>f</strong> دالة حدودية، إذن فهي متصلة وقابلة للاشتقاق على ℝ وبالخصوص على [1, 2].</p>
+            <p>2) لدينا <span class="math-box">f'(x) = 3x² + 1 &gt; 0</span> لكل x ∈ [1, 2]، إذن <strong>f</strong> تزايدية قطعا على [1, 2].</p>
+            <p>3) نحسب الصور: <span class="math-box">f(1) = 1 + 1 - 3 = -1</span> و <span class="math-box">f(2) = 8 + 2 - 3 = 7</span>. إذن <span class="math-box">f(1) × f(2) = -7 &lt; 0</span>.</p>
+            <p class="font-semibold text-[var(--success)]">حسب مبرهنة القيم الوسيطية، المعادلة f(x) = 0 تقبل حلاً وحيداً α ∈ ]1, 2[.</p>
+          `
+        }
+      },
+      {
+        id: 'math-suites',
+        subject: 'math',
+        title: 'المتتاليات العددية (Suites Numériques)',
+        tag: 'التحليل • الدرس 2',
+        duration: '18 دقيقة',
+        summary: 'البرهان بالترجع، دراسة الرتابة، المتتالية الحسابية والهندسية، ونهاية متتالية من الشكل u_{n+1} = f(u_n).',
+        objectives: [
+          'إتقان البرهان بالترجع لإثبات تأطير متتالية.',
+          'إثبات كون متتالية مساعدة v_n حسابية أو هندسية وكتابة u_n بدلالة n.',
+          'تحديد نهاية متتالية مرتبطة بدالة متصلة.'
+        ],
+        sections: [
+          {
+            heading: 'قواعد المتتالية الحسابية والهندسية',
+            html: `
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm text-right border-collapse">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                      <th class="py-2">الخاصية</th>
+                      <th class="py-2">متتالية حسابية (الأساس r)</th>
+                      <th class="py-2">متتالية هندسية (الأساس q)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--card-border)]">
+                    <tr><td class="py-2 font-medium">التعريف</td><td class="py-2 math-box">u<sub>n+1</sub> - u<sub>n</sub> = r</td><td class="py-2 math-box">u<sub>n+1</sub> = q · u<sub>n</sub></td></tr>
+                    <tr><td class="py-2 font-medium">الحد العام</td><td class="py-2 math-box">u<sub>n</sub> = u<sub>p</sub> + (n-p)r</td><td class="py-2 math-box">u<sub>n</sub> = u<sub>p</sub> · q<sup>n-p</sup></td></tr>
+                    <tr><td class="py-2 font-medium">شرط التقارب</td><td class="py-2">متقاربة فقط إذا كان r = 0</td><td class="py-2 math-box">-1 &lt; q &lt; 1 ⇒ lim q<sup>n</sup> = 0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            heading: 'تقارب متتالية رتيبة ومحدودة',
+            html: `
+              <ul class="list-disc list-inside space-y-1.5 text-sm">
+                <li>كل متتالية <strong>تزايدية ومكبورة</strong> فهي متقاربة.</li>
+                <li>كل متتالية <strong>تناقصية ومصغورة</strong> فهي متقاربة.</li>
+                <li>إذا كانت <span class="math-box">u<sub>n+1</sub> = f(u<sub>n</sub>)</span> و f متصلة على مجال I وتتحقق <span class="math-box">f(I) ⊂ I</span> والمتتالية متقاربة نحو L ∈ I، فإن L حل للمعادلة <span class="math-box">f(L) = L</span>.</li>
+              </ul>
+            `
+          }
+        ],
+        mistakes: [
+          'عند حساب المجموع، نسيان أن عدد الحدود هو (دليل الحد الأخير - دليل الحد الأول + 1).',
+          'الخلط بين نهاية q^n عندما q > 1 (هي +∞) وعندما 0 < q < 1 (هي 0).'
+        ],
+        exercise: {
+          q: 'نعتبر المتتالية (v_n) المعرفة بـ v_n = u_n - 2، حيث u_{n+1} = (1/2)u_n + 1 و u_0 = 4. بيّن أن (v_n) هندسية واكتب u_n بدلالة n.',
+          a: `
+            <p class="math-box">v<sub>n+1</sub> = u<sub>n+1</sub> - 2 = (1/2)u<sub>n</sub> + 1 - 2 = (1/2)u<sub>n</sub> - 1 = (1/2)(u<sub>n</sub> - 2) = (1/2)v<sub>n</sub></p>
+            <p>إذن <strong>(v_n)</strong> متتالية هندسية أساسها <span class="math-box">q = 1/2</span> وحدها الأول <span class="math-box">v<sub>0</sub> = u<sub>0</sub> - 2 = 2</span>.</p>
+            <p class="math-box">v<sub>n</sub> = 2 × (1/2)<sup>n</sup> ⇒ u<sub>n</sub> = v<sub>n</sub> + 2 = 2 + 2(1/2)<sup>n</sup></p>
+            <p>وبما أن <span class="math-box">-1 &lt; 1/2 &lt; 1</span> فإن <span class="math-box">lim u<sub>n</sub> = 2</span>.</p>
+          `
+        }
+      },
+      {
+        id: 'math-ln-exp',
+        subject: 'math',
+        title: 'الدوال اللوغاريتمية والأسية (Ln & Exp)',
+        tag: 'التحليل • الدرس 3',
+        duration: '25 دقيقة',
+        summary: 'الخواص الجبرية، المشتقات، جدول النهايات الاعتيادية الأساسية في الامتحان الوطني.',
+        objectives: [
+          'التحكم التام في حساب النهايات باستعمال التزايد المقارن.',
+          'حساب المشتقات والدوال الأصلية لدوال مركبة تحتوي على ln و exp.',
+          'حل المعادلات والمتراجحات اللوغاريتمية والأسية.'
+        ],
+        sections: [
+          {
+            heading: 'الخواص الجبرية والمشتقات',
+            html: `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] math-box space-y-1">
+                  <div class="font-bold text-[var(--primary)]">ln(x) &nbsp; (D = ]0, +∞[)</div>
+                  <div>ln(ab) = ln(a) + ln(b)</div>
+                  <div>ln(a/b) = ln(a) - ln(b)</div>
+                  <div>ln(a<sup>r</sup>) = r · ln(a)</div>
+                  <div>ln(1) = 0 , &nbsp; ln(e) = 1</div>
+                  <div>(ln(u(x)))' = <span class="frac"><span>u'(x)</span><span>u(x)</span></span></div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] math-box space-y-1">
+                  <div class="font-bold text-[var(--primary)]">e<sup>x</sup> &nbsp; (D = ℝ, e<sup>x</sup> &gt; 0)</div>
+                  <div>e<sup>a+b</sup> = e<sup>a</sup> · e<sup>b</sup></div>
+                  <div>e<sup>a-b</sup> = e<sup>a</sup> / e<sup>b</sup></div>
+                  <div>(e<sup>a</sup>)<sup>r</sup> = e<sup>r·a</sup></div>
+                  <div>e<sup>0</sup> = 1 , &nbsp; e<sup>ln(x)</sup> = x</div>
+                  <div>(e<sup>u(x)</sup>)' = u'(x) · e<sup>u(x)</sup></div>
+                </div>
+              </div>
+            `
+          },
+          {
+            heading: 'النهايات الاعتيادية الذهبية (الأكثر تكراراً في الوطني)',
+            html: `
+              <div class="math-box p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                <div>lim<sub>x→+∞</sub> <span class="frac"><span>ln(x)</span><span>x<sup>n</sup></span></span> = 0</div>
+                <div>lim<sub>x→+∞</sub> <span class="frac"><span>e<sup>x</sup></span><span>x<sup>n</sup></span></span> = +∞</div>
+                <div>lim<sub>x→0⁺</sub> x<sup>n</sup>·ln(x) = 0</div>
+                <div>lim<sub>x→-∞</sub> x<sup>n</sup>·e<sup>x</sup> = 0</div>
+                <div>lim<sub>x→0</sub> <span class="frac"><span>ln(1+x)</span><span>x</span></span> = 1</div>
+                <div>lim<sub>x→0</sub> <span class="frac"><span>e<sup>x</sup> - 1</span><span>x</span></span> = 1</div>
+              </div>
+            `
+          }
+        ],
+        mistakes: [
+          'ln(a + b) ≠ ln(a) + ln(b) — اللوغاريتم يحوّل الجداء فقط إلى مجموع.',
+          'نسيان تحديد مجموعة التعريف قبل حل معادلة أو متراجحة تحتوي على ln.'
+        ],
+        exercise: {
+          q: 'احسب النهاية: lim_{x→+∞} (e^{2x} - 3x) ثم حدد مشتقة الدالة f(x) = x·e^{-x}.',
+          a: `
+            <p>1) نعمل بـ <span class="math-box">e<sup>2x</sup></span> أو بـ x: <span class="math-box">lim<sub>x→+∞</sub> x(<span class="frac"><span>e<sup>2x</sup></span><span>x</span></span> - 3) = +∞</span> لأن <span class="math-box">lim<sub>x→+∞</sub> e<sup>2x</sup>/x = +∞</span>.</p>
+            <p>2) مشتقة جداء دالتين: <span class="math-box">f'(x) = 1·e<sup>-x</sup> + x·(-e<sup>-x</sup>) = (1 - x)e<sup>-x</sup></span>.</p>
+          `
+        }
+      },
+      {
+        id: 'math-complex',
+        subject: 'math',
+        title: 'الأعداد العقدية (Nombres Complexes)',
+        tag: 'الجبر والهندسة • الدرس 4',
+        duration: '22 دقيقة',
+        summary: 'الشكل الجبري والمثلثي والأسي، التأويل الهندسي للتحويلات النقطية، وحل معادلات الدرجة الثانية في ℂ.',
+        objectives: [
+          'حساب المعيار والعمدة والانتقال بين الأشكال الثلاثة.',
+          'تحديد طبيعة المثلث واستقامية النقط باستعمال الأعداد العقدية.',
+          'كتابة العلاقة العقدية للدوران والإزاحة والتحاكي.'
+        ],
+        sections: [
+          {
+            heading: 'الكتابة الأساسية والتحويلات الهندسية',
+            html: `
+              <div class="math-box p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-sm">
+                <div>z = a + ib &nbsp;⇒&nbsp; |z| = √(a² + b²) , &nbsp; z̄ = a - ib , &nbsp; z·z̄ = |z|²</div>
+                <div>z = r(cos θ + i sin θ) = r·e<sup>iθ</sup> &nbsp; (r = |z|, θ ≡ arg(z) [2π])</div>
+                <div><strong>الإزاحة</strong> t(u⃗): &nbsp; z' = z + b</div>
+                <div><strong>التحاكي</strong> h(Ω, k): &nbsp; z' - ω = k(z - ω)</div>
+                <div><strong>الدوران</strong> R(Ω, θ): &nbsp; z' - ω = e<sup>iθ</sup>(z - ω)</div>
+              </div>
+              <p class="text-sm mt-2">معرفة طبيعة مثلث ABC عبر النسبة <span class="math-box">Z = (c - a)/(b - a)</span>:</p>
+              <ul class="list-disc list-inside text-sm space-y-1">
+                <li>إذا كان <span class="math-box">Z ∈ ℝ</span>: النقط A, B, C مستقيمية.</li>
+                <li>إذا كان <span class="math-box">|Z| = 1</span>: المثلث متساوي الساقين رأسه A.</li>
+                <li>إذا كان <span class="math-box">Z = ±i</span>: المثلث قائم الزاوية ومتساوي الساقين في A.</li>
+                <li>إذا كان <span class="math-box">Z = e<sup>±iπ/3</sup></span>: المثلث متساوي الأضلاع.</li>
+              </ul>
+            `
+          }
+        ],
+        mistakes: [
+          'استعمال إشارة خطأ عند حساب العمدة إذا كان الجزء الحقيقي سالباً (يجب الانتباه للربع في الدائرة المثلثية).',
+          'نسيان وضع + أو - أمام i√(-Δ) في حل معادلة Δ < 0.'
+        ],
+        exercise: {
+          q: 'حل في ℂ المعادلة: z² - 2√3 z + 4 = 0، ثم اكتب الحلين على الشكل الأسي.',
+          a: `
+            <p class="math-box">Δ = (-2√3)² - 4(1)(4) = 12 - 16 = -4 = (2i)²</p>
+            <p>للمعادلة حلان مترافقان: <span class="math-box">z₁ = (2√3 + 2i)/2 = √3 + i</span> و <span class="math-box">z₂ = √3 - i</span>.</p>
+            <p class="math-box">|z₁| = √(3 + 1) = 2 ⇒ z₁ = 2(<span class="frac"><span>√3</span><span>2</span></span> + i<span class="frac"><span>1</span><span>2</span></span>) = 2e<sup>iπ/6</sup> , &nbsp; z₂ = 2e<sup>-iπ/6</sup></p>
+          `
+        }
+      },
+      {
+        id: 'math-integral',
+        subject: 'math',
+        title: 'الحساب التكاملي والمعادلات التفاضلية',
+        tag: 'التحليل • الدرس 5',
+        duration: '20 دقيقة',
+        summary: 'المكاملة بالأجزاء (ALPES)، حساب المساحات والحجوم، وحل المعادلات التفاضلية من الدرجة الأولى والثانية.',
+        objectives: [
+          'تطبيق تقنية المكاملة بالأجزاء بدون خطأ في الإشارة.',
+          'حساب مساحة حيز محصور بين منحنيين بوحدة المساحة u.a.',
+          'تحديد الحل العام للمعادلتين y\' = ay + b و y\'\' + ay\' + by = 0.'
+        ],
+        sections: [
+          {
+            heading: 'المكاملة بالأجزاء وحساب المساحة',
+            html: `
+              <div class="math-box p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-sm">
+                <div>∫<sub>a</sub><sup>b</sup> u(x)·v'(x) dx = [u(x)·v(x)]<sub>a</sub><sup>b</sup> - ∫<sub>a</sub><sup>b</sup> u'(x)·v(x) dx</div>
+                <div>ترتيب اختيار u(x) — قاعدة <strong>ALPES</strong>: Arc → Ln → Polynôme → Exp → Sin/Cos</div>
+                <div>المساحة: &nbsp; S = ∫<sub>a</sub><sup>b</sup> |f(x) - g(x)| dx × (‖i⃗‖·‖j⃗‖)</div>
+              </div>
+              <p class="text-sm mt-2"><strong>المعادلة التفاضلية من الرتبة الأولى:</strong> <span class="math-box">y' = ay + b</span> حلها العام هو <span class="math-box">y(x) = C·e<sup>ax</sup> - b/a</span> (C ∈ ℝ).</p>
+            `
+          }
+        ],
+        mistakes: [
+          'نسيان ضرب قيمة التكامل في وحدة المساحة (مثلاً إذا كان ‖i⃗‖ = 2cm فإن 1 u.a = 4 cm²).',
+          'الخطأ في إشارة القيمة المطلقة عندما يكون المنحنى (Cf) تحت المستقيم (Δ).'
+        ],
+        exercise: {
+          q: 'احسب بالمكاملة بالأجزاء التكامل: I = ∫₁ᵉ ln(x) dx.',
+          a: `
+            <p>نضع <span class="math-box">u(x) = ln(x) ⇒ u'(x) = 1/x</span> و <span class="math-box">v'(x) = 1 ⇒ v(x) = x</span>.</p>
+            <p class="math-box">I = [x·ln(x)]₁ᵉ - ∫₁ᵉ x·(1/x) dx = (e·1 - 0) - [x]₁ᵉ = e - (e - 1) = 1</p>
+          `
+        }
+      },
+
+      // ----------------- PHYSICS & CHEMISTRY -----------------
+      {
+        id: 'pc-waves',
+        subject: 'pc',
+        title: 'الموجات الميكانيكية المتوالية والدورية',
+        tag: 'الموجات • الدرس 1',
+        duration: '15 دقيقة',
+        summary: 'السرعة، التأخر الزمني، طول الموجة، ظاهرة الحيود (Diffraction)، ووسط التبدد.',
+        objectives: [
+          'حساب سرعة انتشار موجة والتأخر الزمني τ بين نقطتين.',
+          'تمييز شروط حدوث ظاهرة الحيود وحساب الفرق الزاوي θ.',
+          'استغلال تبيانات راسم التذبذب لتحديد الدور T وطول الموجة λ.'
+        ],
+        sections: [
+          {
+            heading: 'العلاقات الأساسية للموجات',
+            html: `
+              <div class="math-box p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-sm">
+                <div>v = <span class="frac"><span>d</span><span>Δt</span></span> = <span class="frac"><span>λ</span><span>T</span></span> = λ · N &nbsp;&nbsp;(v بـ m/s، λ بـ m، N بـ Hz)</div>
+                <div>التأخر الزمني: &nbsp; τ = <span class="frac"><span>SM</span><span>v</span></span> &nbsp;و&nbsp; y<sub>M</sub>(t) = y<sub>S</sub>(t - τ)</div>
+                <div>حيود موجة ضوئية: &nbsp; θ = <span class="frac"><span>λ</span><span>a</span></span> = <span class="frac"><span>L</span><span>2D</span></span> &nbsp;⇒&nbsp; L = <span class="frac"><span>2λD</span><span>a</span></span></div>
+                <div>معامل الانكسار: &nbsp; n = <span class="frac"><span>c</span><span>v</span></span> = <span class="frac"><span>λ₀</span><span>λ</span></span></div>
+              </div>
+              <p class="text-sm mt-2">شرط حدوث حيود موجة ميكانيكية: <span class="math-box">a ≤ λ</span>. ويكون الوسط مبدداً إذا كانت سرعة الانتشار تتعلق بتردد الموجة.</p>
+            `
+          }
+        ],
+        mistakes: [
+          'عدم تحويل عرض الشق a من mm أو μm إلى المتر (m) قبل الحساب.',
+          'استعمال L/D بدلاً من L/(2D) عند حساب الفرق الزاوي θ في حيود الليزر.'
+        ],
+        exercise: {
+          q: 'نضيء شقاً عرضه a = 0,2 mm بحزمة ليزر طول موجتها λ = 632 nm، فتظهر بقعة مركزية عرضها L على شاشة تبعد بـ D = 2 m. احسب L.',
+          a: `
+            <p class="math-box">L = <span class="frac"><span>2·λ·D</span><span>a</span></span> = <span class="frac"><span>2 × 632×10⁻⁹ × 2</span><span>0,2×10⁻³</span></span> = 12,64×10⁻³ m = 12,64 mm</p>
+          `
+        }
+      },
+      {
+        id: 'pc-nuclear',
+        subject: 'pc',
+        title: 'التحولات النووية والتناقص الإشعاعي',
+        tag: 'النووي • الدرس 2',
+        duration: '18 دقيقة',
+        summary: 'قانوني صودي، التناقص الإشعاعي، عمر النصف، النشاط الإشعاعي، طاقة الربط والحصيلة الطاقية.',
+        objectives: [
+          'التعرف على نوع الإشعاع المنبعث (α, β⁻, β⁺, γ) بتطبيق قانوني صودي.',
+          'استثمار قانون التناقص الإشعاعي في التأريخ بالكربون 14.',
+          'حساب طاقة الربط E_l وطاقة الربط بالنسبة لنوية لتحديد الأكثر استقراراً.'
+        ],
+        sections: [
+          {
+            heading: 'القوانين الجوهرية في النووي',
+            html: `
+              <div class="math-box p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-sm">
+                <div>قانون التناقص الإشعاعي: &nbsp; N(t) = N₀ · e<sup>-λt</sup> &nbsp;و&nbsp; a(t) = a₀ · e<sup>-λt</sup></div>
+                <div>عمر النصف: &nbsp; t<sub>1/2</sub> = <span class="frac"><span>ln(2)</span><span>λ</span></span> &nbsp;&nbsp;(و τ = <span class="frac"><span>1</span><span>λ</span></span>)</div>
+                <div>التأريخ: &nbsp; t = -<span class="frac"><span>1</span><span>λ</span></span> · ln(<span class="frac"><span>a(t)</span><span>a₀</span></span>)</div>
+                <div>طاقة الربط: &nbsp; E<sub>l</sub> = [Z·m<sub>p</sub> + (A-Z)·m<sub>n</sub> - m(X)] · c²</div>
+                <div>الطاقة الناتجة عن تفاعل: &nbsp; ΔE = [Σm(نواتج) - Σm(متفاعلات)] · c²</div>
+              </div>
+              <p class="text-sm mt-2">تحويل الوحدات المهمة: <span class="math-box">1 u = 931,5 MeV/c²</span> و <span class="math-box">1 MeV = 1,6×10⁻¹³ J</span>.</p>
+            `
+          }
+        ],
+        mistakes: [
+          'الخلط بين إشارة ΔE (تفاعل ناشر للطاقة إذا كان ΔE < 0) وبين الطاقة المحررة |ΔE|.',
+          'استعمال وحدات زمن غير متجانسة بين λ و t.'
+        ],
+        exercise: {
+          q: 'عمر النصف للكربون 14 هو t_{1/2} = 5730 ans. احسب ثابتة النشاط الإشعاعي λ بـ ans⁻¹ ثم عمر عينة خشبية انخفض نشاطها إلى الربع (a₀/4).',
+          a: `
+            <p class="math-box">λ = <span class="frac"><span>ln(2)</span><span>5730</span></span> ≈ 1,21×10⁻⁴ ans⁻¹</p>
+            <p class="math-box">t = -<span class="frac"><span>t<sub>1/2</sub></span><span>ln(2)</span></span> ln(1/4) = 2·t<sub>1/2</sub> = 11460 ans</p>
+          `
+        }
+      },
+      {
+        id: 'pc-electricity',
+        subject: 'pc',
+        title: 'الكهرباء: ثنائي القطب RC و RL و RLC',
+        tag: 'الكهرباء • الدرس 3',
+        duration: '22 دقيقة',
+        summary: 'المعادلات التفاضلية للشحن والتفريغ وإقامة التيار، ثابتة الزمن τ، والطاقة المخزونة في المكثف والوشيعة.',
+        objectives: [
+          'إثبات المعادلة التفاضلية لـ u_C(t) في دارة RC ولـ i(t) في دارة RL.',
+          'تحديد ثابتة الزمن τ بيانياً وحسابياً وتحليل بُعدها الزمني.',
+          'تطبيق التذبذبات الحرة وشبه الدور T ≈ T₀ في دارة RLC.'
+        ],
+        sections: [
+          {
+            heading: 'مقارنة شاملة بين RC و RL و RLC',
+            html: `
+              <div class="math-box p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2 text-sm">
+                <div><strong>RC (شحن):</strong> &nbsp; u<sub>C</sub> + RC·<span class="frac"><span>du<sub>C</sub></span><span>dt</span></span> = E &nbsp;⇒&nbsp; u<sub>C</sub>(t) = E(1 - e<sup>-t/τ</sup>) &nbsp;(τ = RC)</div>
+                <div><strong>RL (إقامة التيار):</strong> &nbsp; i + <span class="frac"><span>L</span><span>R<sub>tot</sub></span></span>·<span class="frac"><span>di</span><span>dt</span></span> = <span class="frac"><span>E</span><span>R<sub>tot</sub></span></span> &nbsp;⇒&nbsp; τ = <span class="frac"><span>L</span><span>R + r</span></span></div>
+                <div><strong>الطاقة الكهربائية:</strong> &nbsp; E<sub>e</sub> = <span class="frac"><span>1</span><span>2</span></span> C·u<sub>C</sub>² &nbsp;|&nbsp; <strong>المغناطيسية:</strong> &nbsp; E<sub>m</sub> = <span class="frac"><span>1</span><span>2</span></span> L·i²</div>
+                <div><strong>الدور الخاص (LC):</strong> &nbsp; T₀ = 2π·√(L·C)</div>
+              </div>
+            `
+          }
+        ],
+        mistakes: [
+          'نسيان المقاومة الداخلية r للوشيعة عند كتابة قانون إضافية التوترات.',
+          'الخطأ في تعيين المماس عند t = 0 لإيجاد قيمة τ بيانياً.'
+        ],
+        exercise: {
+          q: 'مكثف سعته C = 100 μF مشحون تحت توتر E = 6 V، يُفرغ في وشيعة معامل تحريضها L = 0,4 H ومقاومتها مهملة. احسب الدور الخاص للتذبذبات والطاقة القصوى.',
+          a: `
+            <p class="math-box">T₀ = 2π√(0,4 × 100×10⁻⁶) = 2π × 6,32×10⁻³ ≈ 0,04 s = 40 ms</p>
+            <p class="math-box">E<sub>max</sub> = <span class="frac"><span>1</span><span>2</span></span> C·E² = 0,5 × 10⁻⁴ × 36 = 1,8×10⁻³ J = 1,8 mJ</p>
+          `
+        }
+      },
+      {
+        id: 'pc-mechanics',
+        subject: 'pc',
+        title: 'الميكانيك: قوانين نيوتن والقذيفة والتذبذبات',
+        tag: 'الميكانيك • الدرس 4',
+        duration: '22 دقيقة',
+        summary: 'تطبيق القانون الثاني لنيوتن، الحركة المستوية (القذيفة)، والنواس المرن الأفقي.',
+        objectives: [
+          'تحديد المعادلات الزمنية للسرعة والموضع ومعادلة المسار.',
+          'حساب قمة المسار والمدى الأفقي لحركة قذيفة.',
+          'إثبات المعادلة التفاضلية للنواس المرن وحساب الدور الخاص.'
+        ],
+        sections: [
+          {
+            heading: 'ملخص علاقات الميكانيك',
+            html: `
+              <div class="math-box p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-sm">
+                <div>القانون الثاني لنيوتن: &nbsp; ΣF⃗<sub>ext</sub> = m · a⃗<sub>G</sub></div>
+                <div>معادلة مسار القذيفة: &nbsp; y(x) = -<span class="frac"><span>g</span><span>2v₀²cos²α</span></span> x² + x·tan(α)</div>
+                <div>إحداثيات القمة (v<sub>y</sub> = 0): &nbsp; x<sub>S</sub> = <span class="frac"><span>v₀²sin(2α)</span><span>2g</span></span> , &nbsp; y<sub>S</sub> = <span class="frac"><span>v₀²sin²α</span><span>2g</span></span></div>
+                <div>النواس المرن: &nbsp; ẍ + <span class="frac"><span>k</span><span>m</span></span>x = 0 &nbsp;⇒&nbsp; T₀ = 2π·√(<span class="frac"><span>m</span><span>k</span></span>)</div>
+              </div>
+            `
+          }
+        ],
+        mistakes: [
+          'نسيان شرط انعدام السرعة العمودية v_y = 0 عند القمة، أو y = 0 عند المدى.',
+          'الخطأ في إسقاط القوة P⃗ أو R⃗ على المحورين Ox و Oy.'
+        ],
+        exercise: {
+          q: 'تُقذف كرة بسرعة v₀ = 10 m/s بزاوية α = 30° مع الأفقي (g = 10 m/s²). احسب أقصى ارتفاع تبلغه الكرة.',
+          a: `
+            <p class="math-box">y<sub>S</sub> = <span class="frac"><span>v₀²·sin²(α)</span><span>2g</span></span> = <span class="frac"><span>100 × (0,5)²</span><span>20</span></span> = <span class="frac"><span>25</span><span>20</span></span> = 1,25 m</p>
+          `
+        }
+      },
+      {
+        id: 'pc-chemistry',
+        subject: 'pc',
+        title: 'الكيمياء: التتبع الزمني، pH، والمعايرة',
+        tag: 'الكيمياء • الدرس 5',
+        duration: '20 دقيقة',
+        summary: 'السرعة الحجمية وزمن نصف التفاعل، خارج التفاعل Q_r و K و pK_A، ونقطة التكافؤ في المعايرة الحمضية القاعدية.',
+        objectives: [
+          'حساب السرعة الحجمية انطلاقاً من منحنى التقدم x(t).',
+          'التمييز بين التفاعل الكلي (τ = 1) والمحدود (τ < 1).',
+          'استغلال علاقة التكافؤ C_A·V_A = C_B·V_{BE} لتحديد التركيز المجهول.'
+        ],
+        sections: [
+          {
+            heading: 'علاقات الكيمياء الأساسية',
+            html: `
+              <div class="math-box p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-sm">
+                <div>السرعة الحجمية: &nbsp; v(t) = <span class="frac"><span>1</span><span>V<sub>S</sub></span></span> · <span class="frac"><span>dx</span><span>dt</span></span> &nbsp;&nbsp;(بـ mol·L⁻¹·s⁻¹)</div>
+                <div>نسبة التقدم النهائي: &nbsp; τ = <span class="frac"><span>x<sub>f</sub></span><span>x<sub>max</sub></span></span> &nbsp;|&nbsp; pH = -log[H₃O⁺]</div>
+                <div>ثابتة الحمضية: &nbsp; K<sub>A</sub> = <span class="frac"><span>[A⁻]·[H₃O⁺]</span><span>[AH]</span></span> &nbsp;⇒&nbsp; pH = pK<sub>A</sub> + log(<span class="frac"><span>[A⁻]</span><span>[AH]</span></span>)</div>
+                <div>عند التكافؤ: &nbsp; C<sub>A</sub> · V<sub>A</sub> = C<sub>B</sub> · V<sub>BE</sub></div>
+              </div>
+            `
+          }
+        ],
+        mistakes: [
+          'عدم تحويل الحجم V_S إلى اللتر (L) عند حساب التركيز أو السرعة الحجمية.',
+          'الخطأ في تعيين النوع المهيمن (إذا كان pH < pK_A فإن الحمض AH هو المهيمن).'
+        ],
+        exercise: {
+          q: 'نعاير V_A = 20 mL من محلول حمض الإيثانويك بمحلول هيدروكسيد الصوديوم تركيزه C_B = 0,1 mol/L. نحصل على التكافؤ عند V_{BE} = 16 mL. احسب C_A.',
+          a: `
+            <p class="math-box">C<sub>A</sub> = <span class="frac"><span>C<sub>B</sub> · V<sub>BE</sub></span><span>V<sub>A</sub></span></span> = <span class="frac"><span>0,1 × 16</span><span>20</span></span> = 0,08 mol/L</p>
+          `
+        }
+      },
+
+      // ----------------- SVT -----------------
+      {
+        id: 'svt-atp',
+        subject: 'svt',
+        title: 'استهلاك المادة العضوية وتدفق الطاقة (ATP)',
+        tag: 'الطاقة الخلوية • الوحدة 1',
+        duration: '20 دقيقة',
+        summary: 'مراحل التنفس الخلوي (38 ATP) والتخمر (2 ATP)، بنية الميتوكوندري، وآلية التقلص العضلي.',
+        objectives: [
+          'مقارنة الحصيلة الطاقية بين التنفس الخلوي والتخمر اللبني والكحولي.',
+          'تتبع تفاعلات حلقة كريبس والتفسفر المؤكسد في الميتوكوندري.',
+          'شرح دور الكالسيوم (Ca²⁺) و ATP في انزلاق خييطات الأكتين والميوزين.'
+        ],
+        sections: [
+          {
+            heading: '1. مقارنة التنفس الخلوي والتخمر',
+            html: `
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm text-right border-collapse">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                      <th class="py-2">المسلك الاستقلابي</th>
+                      <th class="py-2">الظروف والمكان</th>
+                      <th class="py-2">النواتج</th>
+                      <th class="py-2">الحصيلة الطاقية</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--card-border)]">
+                    <tr><td class="py-2 font-medium">التنفس الخلوي</td><td class="py-2">حي-هوائي (O₂) • الجبلة الشفافة + الميتوكوندري</td><td class="py-2 math-box">6CO₂ + 6H₂O</td><td class="py-2 font-bold text-[var(--success)]">38 ATP (أو 36)</td></tr>
+                    <tr><td class="py-2 font-medium">التخمر اللبني</td><td class="py-2">لا-هوائي • الجبلة الشفافة فقط</td><td class="py-2 math-box">2 CH₃-CHOH-COOH</td><td class="py-2 font-bold">2 ATP</td></tr>
+                    <tr><td class="py-2 font-medium">التخمر الكحولي</td><td class="py-2">لا-هوائي • الجبلة الشفافة فقط</td><td class="py-2 math-box">2 C₂H₅OH + 2CO₂</td><td class="py-2 font-bold">2 ATP</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-sm mt-3"><strong>مراحل التفسفر المؤكسد:</strong> أكسدة النواقل المختزلة (NADH,H⁺ و FADH₂) → انتقال الإلكترونات عبر السلسلة التنفسية نحو O₂ → ضخ بروتونات H⁺ نحو الحيز البيغشائي → تكون ممال بروتونات → تدفق H⁺ عبر الكرات ذات الشمراخ → تركيب ATP.</p>
+            `
+          },
+          {
+            heading: '2. التقلص العضلي (الساركومير)',
+            html: `
+              <ul class="list-disc list-inside text-sm space-y-1">
+                <li><strong>التهيج:</strong> تحرير أيونات <span class="math-box">Ca²⁺</span> من الشبكة الساركوبلازمية نحو الساركوبلازم.</li>
+                <li><strong>الارتباط:</strong> تثبيت Ca²⁺ على التروبونين → إزاحة التروبوميوزين → كشف مواقع ارتباط رؤوس الميوزين بالأكتين.</li>
+                <li><strong>الدوران:</strong> تحرير Pi و ADP يؤدي لدوران رؤوس الميوزين وتقارب حزي Z (تقصير الساركومير).</li>
+                <li><strong>الارتخاء:</strong> تثبيت جزيئة ATP جديدة يفصل الميوزين عن الأكتين مع ضخ Ca²⁺ مجدداً.</li>
+              </ul>
+            `
+          }
+        ],
+        mistakes: [
+          'القول إن التخمر يستهلك O₂ أو يحدث داخل الميتوكوندري (خطأ: يحدث في الجبلة الشفافة في غياب O₂).',
+          'نسيان أن طول خييطات الأكتين والميوزين لا يتغير أثناء التقلص، بل تنزلق فقط.'
+        ],
+        exercise: {
+          q: 'فسّر لماذا يتقلص حجم المنطقة H والمنطقة الفاتحة I أثناء التقلص العضلي بينما تظل المنطقة الداكنة A ثابتة.',
+          a: `
+            <p>لأن التقلص العضلي ينتج عن <strong>انزلاق خييطات الأكتين الدقيقة بين خييطات الميوزين السميكة</strong> نحو مركز الساركومير دون أن يتغير طول الخييطات نفسها؛ وبما أن طول المنطقة A يوافق طول خييطات الميوزين، فإنه يبقى ثابتاً.</p>
+          `
+        }
+      },
+      {
+        id: 'svt-genetics',
+        subject: 'svt',
+        title: 'نقل الخبر الوراثي وتعبيره (ADN / مندل)',
+        tag: 'علم الوراثة • الوحدتين 2 و 3',
+        duration: '22 دقيقة',
+        summary: 'النسخ والترجمة، العلاقة بين المورثة والبروتين والصفة، قوانين مندل والهجونة الثنائية، وشجرات النسب.',
+        objectives: [
+          'التمييز بين التضاعف نصف المحافظ، النسخ (ARNm)، والترجمة.',
+          'تحليل نتائج التزاوجات: تساوي السيادة، السيادة التامة، المورثات المرتبطة والمستقلة.',
+          'قراءة شجرة النسب لتحديد كيفية انتقال المرض الوراثي (سائد/متنحي، مرتبط بالجنس أم لا).'
+        ],
+        sections: [
+          {
+            heading: 'تعبير الخبر الوراثي + تحليل التزاوج الاختباري',
+            html: `
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-sm space-y-2">
+                <div><strong>1. النسخ (في النواة):</strong> ADN (خيط قابل للنسخ) <span class="text-[var(--primary)]">← أنزيم ARN بوليميراز ←</span> ARNm (مع استبدال T بـ U).</div>
+                <div><strong>2. الترجمة (في السيتوبلازم):</strong> قراءة الرامزات الثلاثية بواسطة الريبوزوم و ARNt لتركيب عديد الببتيد (تبدأ بـ AUG وتنتهي بوحدة قف: UAA / UAG / UGA).</div>
+              </div>
+              <div class="mt-3 p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-sm space-y-1">
+                <div class="font-bold text-[var(--primary)]">قاعدة ذهبية في الهجونة الثنائية (التزاوج الراجع Back-Cross):</div>
+                <div>• نسب متساوية <span class="math-box">(25% / 25% / 25% / 25%)</span> ← <strong>مورثتان مستقلتان</strong>.</div>
+                <div>• مظهران أبويان مرتفعان + مظهران جديدا التركيب ضعيفان ← <strong>مورثتان مرتبطتان</strong> (مع حدوث عبور صبغي Crossing-over).</div>
+                <div>• المسافة بين المورثتين (cM): <span class="math-box">d = % المظاهر جديدة التركيب</span>.</div>
+              </div>
+            `
+          }
+        ],
+        mistakes: [
+          'نسيان تحويل القاعدة T إلى U عند كتابة خيط الـ ARNm.',
+          'في شجرة النسب: أبوان سليمان أنجبا طفلاً مصاباً = الحليل المسبب للمرض متنحي حتماً (وليس سائداً).'
+        ],
+        exercise: {
+          q: 'أعطى تزاوج راجع 42% مظهر أبوي 1، 42% مظهر أبوي 2، 8% جديد التركيب 1، 8% جديد التركيب 2. استنتج علاقة المورثتين والمسافة بينهما.',
+          a: `
+            <p>بما أن نسبة المظاهر الأبوية (84%) تفوق بكثير نسبة المظاهر جديدة التركيب (16%)، فإن المورثتين <strong>مرتبطتان</strong> (محمولتان على نفس الصبغي) مع حدوث ظاهرة العبور الصبغي.</p>
+            <p>المسافة بين المورثتين: <span class="math-box">d = 8% + 8% = 16 cM</span>.</p>
+          `
+        }
+      },
+      {
+        id: 'svt-immuno',
+        subject: 'svt',
+        title: 'علم المناعة واضطرابات الجهاز المناعي',
+        tag: 'المناعة • الوحدة 4',
+        duration: '18 دقيقة',
+        summary: 'نظام CMH، البلعمة، المناعة الخلطية (اللمفاويات B) والخلوية (اللمفاويات T8)، والتعاون الخلوي.',
+        objectives: [
+          'التمييز بين الاستجابة المناعية غير النوعية والنوعية.',
+          'توضيح دور اللمفاويات المساعدة T4 (LT4) في تنشيط المناعتين معاً.',
+          'فهم آلية تأثير فيروس VIH ومبدأ التلقيح والاستمصال.'
+        ],
+        sections: [
+          {
+            heading: 'خطاطة الاستجابة المناعية النوعية',
+            html: `
+              <ul class="list-disc list-inside text-sm space-y-1.5">
+                <li><strong>المناعة الخلطية (موجهة ضد مولدات المضاد الحرة):</strong> تحسيس LT4 ← إفراز أنترلوكين 2 (IL2) ← تنشيط LB وتفريقها إلى <strong>بلزميات</strong> تفرز مضادات الأجسام (تشكل المركب المنيع) + LB ذاكرة.</li>
+                <li><strong>المناعة الخلوية (موجهة ضد الخلايا المعفنة أو السرطانية):</strong> تعرف مزدوج بين LT8 والخلية المعفنة (CMH I + الببتيد المستضادي) + تحفيز بـ IL2 ← تفريق إلى <strong>LTc (قاتلة)</strong> تدمر الخلية عبر البيرفورين والكرانزيم.</li>
+                <li><strong>التلقيح vs الاستمصال:</strong> التلقيح مناعة نشيطة وبطيئة ودائمة (تعتمد على الذاكرة المناعية)؛ الاستمصال مناعة منقولة فورية ومؤقتة (علاجية بحقن مضادات أجسام جاهزة).</li>
+              </ul>
+            `
+          }
+        ],
+        mistakes: [
+          'الخلط بين دور مضادات الأجسام (تبطل مفعول مولد المضاد وتشكل مركباً منيعاً يسهل بلعمته) ولا تفجّر الخلايا مباشرة مثل LTc.'
+        ],
+        exercise: {
+          q: 'لماذا يؤدي تدمير اللمفاويات LT4 من طرف فيروس VIH إلى انهيار كامل للاستجابتين الخلطية والخلوية؟',
+          a: `
+            <p>لأن <strong>LT4</strong> هي محور التعاون الخلوي؛ فعند تحولها إلى <strong>LTh (مساعدة)</strong> تفرز الأنتيرلوكين 2 (IL2) الضروري لتكاثر وتفريق كل من اللمفاويات <strong>LB</strong> (إلى بلزميات) و <strong>LT8</strong> (إلى LTc قاتلة).</p>
+          `
+        }
+      },
+      {
+        id: 'svt-geology',
+        subject: 'svt',
+        title: 'الجيولوجيا: السلاسل الجبلية الحديثة والتحول',
+        tag: 'الجيولوجيا • الوحدة 5',
+        duration: '16 دقيقة',
+        summary: 'خصائص سلاسل الطمر والطفو والاصطدام، مؤشرات التحول، الكرانيتية الأناتيكتية والاندساسية.',
+        objectives: [
+          'تحديد نوع السلسلة الجبلية انطلاقاً من المؤشرات البنيوية والصخرية.',
+          'تمييز أنواع التحول (دينامي / طمر، حراري / تماس، دينامي-حراري / إقليمي).'
+        ],
+        sections: [
+          {
+            heading: 'التمييز السريع بين السلاسل الجبلية الثلاث',
+            html: `
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm text-right border-collapse">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                      <th class="py-2">نوع السلسلة</th>
+                      <th class="py-2">مثال</th>
+                      <th class="py-2">أبرز المؤشرات المميزة</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--card-border)]">
+                    <tr><td class="py-2 font-medium">سلسلة الطمر</td><td class="py-2">الأنديز</td><td class="py-2">انغراز محيطي، حفرة محيطية، أنديزيت، كرانيتويدات، بؤر زلزالية مائلة (بنيوف).</td></tr>
+                    <tr><td class="py-2 font-medium">سلسلة الطفو</td><td class="py-2">عُمان</td><td class="py-2">وجود مركب أوفيوليتي (جزء من غلاف صخري محيطي) فوق القشرة القارية.</td></tr>
+                    <tr><td class="py-2 font-medium">سلسلة الاصطدام</td><td class="py-2">الهيمالايا / الألب</td><td class="py-2">تراكبات ضخمة، طيات، فوالق معكوسة، أثر خياطة أوفيوليتية، جذر قاري عميق.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        mistakes: [
+          'نسيان أن التحول يقع في الحالة الصلبة للصخور، بينما الانصهار الجزئي ينتج صهارة تعطي كرانيتاً أناتيكتياً (مغمايت).'
+        ],
+        exercise: {
+          q: 'صخر الغابرو في سلسلة الأنديز يتحول بالتدريج إلى شيست أخضر ثم شيست أزرق ثم إكلوجيت. ما نوع هذا التحول وما دلالته؟',
+          a: `
+            <p>إنه <strong>تحول دينامي (ضغط مرتفع ودرجة حرارة منخفضة HP-BT)</strong> مميز لمناطق <strong>الطمر</strong>، ويدل على انغراز الصفيحة المحيطية تحت القارية مما يرفع الضغط بسرعة مقارنة بالحرارة.</p>
+          `
+        }
+      },
+
+      // ----------------- PHILOSOPHY -----------------
+      {
+        id: 'philo-human',
+        subject: 'philo',
+        title: 'مجزوءة الوضع البشري: الشخص والغير',
+        tag: 'المجزوءة 1 • مواقف فلسفية',
+        duration: '20 دقيقة',
+        summary: 'خلاصة محاور مفهوم الشخص (الهوية، القيمة، الضرورة والحرية) ومفهوم الغير (الوجود، المعرفة، العلاقة).',
+        objectives: [
+          'ضبط التقابلات والمفارقات الفلسفية في كل محور.',
+          'استحضار مواقف فلاسفة متكاملة ومتعارضة للمناقشة.'
+        ],
+        sections: [
+          {
+            heading: '1. مفهوم الشخص (La personne)',
+            html: `
+              <div class="space-y-2.5 text-sm">
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">الشخص والهوية</div>
+                  <p><strong>ديكارت:</strong> الهوية تتأسس على الفكر والوعي (الكوجيطو). • <strong>جون لوك:</strong> تقوم على الشعور والذاكرة واستمرارية الوعي الحسي. • <strong>شوبنهاور:</strong> تقوم على الإرادة العميقة الثابتة وليس الذاكرة المتغيرة.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">الشخص بوصفه قيمة</div>
+                  <p><strong>كانط:</strong> الشخص غاية في ذاته لا وسيلة، يستمد قيمته المطلقة من عقله الأخلاقي العملي (الكرامة). • <strong>غوسدورف / هيغل:</strong> يكتسب الشخص قيمته داخل المجتمع ومن خلال التضامن وأداء الواجب.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">الشخص بين الضرورة والحرية</div>
+                  <p><strong>سبينوزا:</strong> الإنسان خاضع لحتميات طبيعية، والحرية وعي بهذه الضرورة. • <strong>فرويد:</strong> اللاشعور يتحكم في جزء كبير من أفعالنا. • <strong>سارتر:</strong> "الوجود يسبق الماهية"، الإنسان حر ومشروع مسؤول عن أفعاله.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            heading: '2. مفهوم الغير (Autrui)',
+            html: `
+              <div class="space-y-2.5 text-sm">
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">وجود الغير ومعرفته</div>
+                  <p><strong>سارتر:</strong> وجود الغير ضروري لكنه يحد من حريتي (النظرة التشييئية). • <strong>هيغل:</strong> وعي الذات يمر عبر الصراع من أجل الاعتراف. • <strong>ميرلوبونتي:</strong> معرفة الغير ممكنة عبر التواصل اللغوي والتعاطف الجسدي.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">العلاقة مع الغير</div>
+                  <p><strong>أرسطو / كانط:</strong> الصداقة والاحترام المتبادل أساس العلاقة. • <strong>ألكسندر كوجيف / هيغل:</strong> تقوم على الصراع والهيمنة والاعتراف. • <strong>جوليا كريستيفا:</strong> الغريب يسكننا، مما يدعو للتعايش والتسامح.</p>
+                </div>
+              </div>
+            `
+          }
+        ],
+        mistakes: [
+          'سرد مواقف الفلاسفة كبطاقات منفصلة دون ربطها بأطروحة النص أو الإشكال المطروح.',
+          'الخلط بين "شخص" (ذات واعية حرة) و"فرد" (كائن بيولوجي).'
+        ],
+        exercise: {
+          q: 'صغ إشكالاً ومفارقة مناسبة لسؤال: "هل يتحدد الشخص انطلاقاً من وعيه لذاته أم من خلال علاقته بالغير؟"',
+          a: `
+            <p><strong>المفارقة:</strong> من جهة يبدو الشخص كائناً مكتفياً بذاته يتحدد بوعيه وفكره المستقل، ومن جهة أخرى لا يدرك ذاته إلا في مرآة الغير وضمن شبكة اجتماعية.</p>
+            <p><strong>الإشكال:</strong> ما أساس هوية الشخص ووجوده؟ هل يكفي الوعي الفردي لتحديد ماهية الذات، أم أن الغير شرط ضروري لتحقيق وعي الذات بذاتها؟</p>
+          `
+        }
+      },
+      {
+        id: 'philo-knowledge-politics',
+        subject: 'philo',
+        title: 'المعرفة والسياسة والأخلاق (خلاصة مركزة)',
+        tag: 'المجزوءات 2، 3، 4',
+        duration: '24 دقيقة',
+        summary: 'أهم المواقف في: النظرية والتجربة، الحقيقة، الدولة، الحق والعدالة، الواجب والحرية.',
+        objectives: [
+          'حفظ المواقف المحورية في المجزوءات الثلاث مع أمثلة واقعية.',
+          'التمييز بين العقلانية العلمية المعاصرة والتجريبية الكلاسيكية.'
+        ],
+        sections: [
+          {
+            heading: 'ملخص المجزوءات في جدول سريع',
+            html: `
+              <div class="space-y-2.5 text-sm">
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">المعرفة: النظرية والتجربة + الحقيقة</div>
+                  <p>• <strong>كلود برنار:</strong> المنهج التجريبي (ملاحظة ← فرضية ← تجربة). • <strong>أينشتاين:</strong> العقل الرياضي المبدع يسبق التجربة. • <strong>باشلار:</strong> الحوار الجدلي بين العقل والتجربة (العقلانية المطبقة).</p>
+                  <p class="mt-1">• <strong>ديكارت:</strong> الحقيقة وضوح وبداهة عقلية. • <strong>جيمس (البراغماتية):</strong> الحقيقي هو النافع والعملي. • <strong>نيتشه:</strong> الحقيقة وهم أو مجازات نسيها الناس، وتستمد قيمتها من إرادة القوة.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">السياسة: الدولة + الحق والعدالة</div>
+                  <p>• <strong>هوبز:</strong> التعاقد الاجتماعي لإنهاء حرب الكل ضد الكل (ضمان الأمن). • <strong>سبينوزا:</strong> غاية الدولة هي الحرية لا الرعب. • <strong>هيغل:</strong> الدولة تجسيد للعقل الكوني المطلق.</p>
+                  <p class="mt-1">• <strong>ماكيافيلي:</strong> السلطة تقوم على القوة والمكر. • <strong>مونتسكيو:</strong> فصل السلطات الثلاث. • <strong>ماكس فيبر:</strong> الدولة تحتكر العنف المشروع. • <strong>جون راولز:</strong> العدالة باعتبارها إنصافاً.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">الأخلاق: الواجب والحرية</div>
+                  <p>• <strong>كانط:</strong> الواجب أمر أخلاقي مطلق نابع من العقل. • <strong>دوركايم:</strong> الواجب إلزام وإكراه اجتماعي. • <strong>سارتر:</strong> الإنسان محكوم عليه بأن يكون حراً ومسؤولاً عن اختياراته.</p>
+                </div>
+              </div>
+            `
+          }
+        ],
+        mistakes: [
+          'الخروج عن السؤال المطروح وكتابة حفظ كامل لمجزوءة الدولة أو المعرفة.'
+        ],
+        exercise: {
+          q: 'كيف توظف موقف كل من ماكس فيبر وسبينوزا في موضوع حول "الدولة بين الحق والعنف"؟',
+          a: `
+            <p>يُؤكد <strong>ماكس فيبر</strong> أن الدولة تاريخياً هي المؤسسة التي تحتكر <em>العنف المشروع</em> لفرض النظام، بينما يعارضه <strong>سبينوزا</strong> معتبراً أن الغاية الحقيقية للدولة ليست التخويف والسيطرة بل ضمان <em>الحرية والأمان</em> في إطار القانون والحق.</p>
+          `
+        }
+      },
+      {
+        id: 'philo-method',
+        subject: 'philo',
+        title: 'منهجية الكتابة الفلسفية (20/20)',
+        tag: 'المنهجية • أساسي',
+        duration: '15 دقيقة',
+        summary: 'الخطوات الأربع (الفهم، التحليل، المناقشة، التركيب) وتوزيع النقط في تحليل النص والسؤال والقولة.',
+        objectives: [
+          'معرفة توزيع سلم التنقيط الرسمي: 4 - 5 - 5 - 3 - 3.',
+          'بناء مقدمة وخاتمة احترافية بأدوات ربط فلسفية سليمة.'
+        ],
+        sections: [
+          {
+            heading: 'هيكل الإنشاء الفلسفي وسلّم التنقيط',
+            html: `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">1. الفهم / المقدمة (4 نقط)</div>
+                  <p>تحديد الموضوع/المجزوءة، إبراز المفارقة أو التقابل، وصياغة الإشكال وتفرعاته في أسئلة دقيقة.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">2. التحليل (5 نقط)</div>
+                  <p>استخراج الأطروحة وشرحها، تحديد المفاهيم الفلسفية والعلاقة بينها، وتحليل الحجاج (أو الحجج المفترضة في السؤال/القولة).</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">3. المناقشة (5 نقط)</div>
+                  <p>مناقشة داخلية (إبراز قيمة الأطروحة وحدودها) + مناقشة خارجية (مواقف مؤيدة ومعارضة من الفلاسفة).</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">4. التركيب + الجوانب الشكلية (3 + 3 نقط)</div>
+                  <p>خلاصة تركيبية، إبراز الطابع الإشكالي المفتوح، وموقف شخصي مبرر مع سلامة اللغة والتماسك وجمالية الخط.</p>
+                </div>
+              </div>
+            `
+          }
+        ],
+        mistakes: [
+          'إهمال الجوانب الشكلية (التنظيم، علامات الترقيم، وضوح الخط) رغم أن عليها 3 نقط كاملة!'
+        ],
+        exercise: {
+          q: 'ما الفرق بين "التحليل في النص" و"التحليل في السؤال الإشكالي المفتوح"؟',
+          a: `
+            <p>في <strong>النص</strong> نستخرج أطروحة صاحب النص وحجاجه الفعلية من النص؛ أما في <strong>السؤال</strong> فنبدأ بتحليل ألفاظ السؤال (خاصة أداة الاستفهام هل/ما/كيف) ثم نستنتج <em>أطروحة مفترضة</em> ندعمها بحجج وأمثلة واقعية من إنشائنا.</p>
+          `
+        }
+      },
+
+      // ----------------- ENGLISH -----------------
+      {
+        id: 'eng-grammar',
+        subject: 'eng',
+        title: 'English Grammar Master Sheet',
+        tag: 'Grammar • All Rules',
+        duration: '22 دقيقة',
+        summary: 'ملخص شامل لأهم قواعد البكالوريا: الأزمنة، المبني للمجهول، الكلام المنقول، الشرط، الندم، و Gerund/Infinitive.',
+        objectives: [
+          'إتقان تحويل الجمل إلى Passive Voice و Reported Speech.',
+          'التمييز بين Gerund (V-ing) و Infinitive (to + V) و Bare Infinitive.',
+          'توظيف Conditionals و Linking Words بدقة.'
+        ],
+        sections: [
+          {
+            heading: 'Core Grammar Rules (القواعد الأساسية في الامتحان الوطني)',
+            html: `
+              <div class="ltr-block space-y-2.5 text-sm">
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">1. Key Tenses</div>
+                  <p><strong>Past Perfect (had + V3):</strong> First action before another past action (<em>after, before, by the time</em>).</p>
+                  <p><strong>Future Perfect (will have + V3):</strong> Action completed before a future time (<em>by 2030, by the end of next week</em>).</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">2. Passive Voice</div>
+                  <p><strong>Formula:</strong> Object + <em>to be</em> (same tense) + Past Participle (V3) + (by Subject).</p>
+                  <p class="text-[var(--muted-foreground)]">Ex: They <u>built</u> the school → The school <u>was built</u> (by them).</p>
+                  <p class="text-[var(--muted-foreground)]">Ex: People <u>should protect</u> nature → Nature <u>should be protected</u>.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">3. Gerund vs. Infinitive</div>
+                  <p><strong>Gerund (V-ing):</strong> enjoy, avoid, finish, suggest, mind, look forward to, prepositions (in, on, of, for, without).</p>
+                  <p><strong>Full Infinitive (to + V):</strong> decide, hope, promise, refuse, want, manage, agree, adjectives (happy/easy).</p>
+                  <p><strong>Bare Infinitive (V):</strong> modals (can, must, should), let, make, had better, would rather.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">4. Conditionals &amp; Wishes</div>
+                  <p><strong>Type 2 (Present Unreal):</strong> If + Past Simple, ... would + V.</p>
+                  <p><strong>Type 3 (Past Regret):</strong> If + had + V3, ... would have + V3.</p>
+                  <p><strong>Wish (Past):</strong> I wish I <u>had + V3</u> (opposite of the past fact).</p>
+                </div>
+              </div>
+            `
+          }
+        ],
+        mistakes: [
+          'Forgetting "by the end of..." signals Future Perfect (will have + V3), NOT Future Simple.',
+          'Writing "to" after prepositions like "look forward to" without using V-ing (Correct: I look forward to <u>hearing</u> from you).'
+        ],
+        exercise: {
+          q: 'Rewrite: "He didn\'t revise his lessons, so he failed the test." → Start with: He wishes...',
+          a: `
+            <p class="ltr-block font-semibold text-[var(--success)]">He wishes he had revised his lessons (OR: he hadn't failed the test).</p>
+            <p class="text-xs text-[var(--muted-foreground)]">القاعدة: لتحويل جملة سلبية في الماضي إلى ندم نستخدم Past Perfect مثبتاً (had + V3).</p>
+          `
+        }
+      },
+      {
+        id: 'eng-vocab-functions',
+        subject: 'eng',
+        title: 'Vocabulary Units, Functions & Linking Words',
+        tag: 'Vocab & Functions',
+        duration: '16 دقيقة',
+        summary: 'أهم المصطلحات في مجزوءات البكالوريا الـ 10 + عبارات الوظائف التواصلية (Functions) وأدوات الربط.',
+        objectives: [
+          'استعمال أدوات الربط للسبب والنتيجة والتعارض (Because vs Because of / Although vs Despite).',
+          'التمييز بين Functions المطلوبة في التمرين الأول والثاني من Language.'
+        ],
+        sections: [
+          {
+            heading: 'Linking Words &amp; Functions Cheat Sheet',
+            html: `
+              <div class="ltr-block space-y-2.5 text-sm">
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">Cause vs. Concession</div>
+                  <p><strong>+ Clause (S + V):</strong> because, since, as | although, even though, whereas.</p>
+                  <p><strong>+ Noun / V-ing:</strong> because of, due to, owing to | despite, in spite of.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">Essential Bac Units Keywords</div>
+                  <p><strong>Brain Drain:</strong> skilled workers, emigration, host country, push/pull factors.</p>
+                  <p><strong>Sustainable Dev:</strong> renewable energy, recycling, social justice, micro-credit.</p>
+                  <p><strong>Citizenship:</strong> civic duty, volunteer, rights &amp; responsibilities, community.</p>
+                  <p><strong>Women &amp; Power:</strong> empowerment, gender equality, stereotype, emancipation.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                  <div class="font-bold text-[var(--primary)]">Common Functions</div>
+                  <p><strong>Apologizing:</strong> I'm terribly sorry / My apologies • <strong>Purpose:</strong> so as to, in order to, so that</p>
+                  <p><strong>Advice:</strong> You ought to / If I were you... • <strong>Regret:</strong> I wish I had... / If only...</p>
+                </div>
+              </div>
+            `
+          }
+        ],
+        mistakes: [
+          'Putting a full sentence after "despite" (Fix: use "despite the fact that + S + V" or "although + S + V").'
+        ],
+        exercise: {
+          q: 'Join using "despite": She was very tired. She finished her project on time.',
+          a: `
+            <p class="ltr-block font-semibold text-[var(--success)]">Despite being very tired, she finished her project on time. &nbsp;(OR: Despite her tiredness, ...)</p>
+          `
+        }
+      },
+      {
+        id: 'eng-writing',
+        subject: 'eng',
+        title: 'Ready Writing Templates (Essay, Email, Report)',
+        tag: 'Writing • 10/10',
+        duration: '15 دقيقة',
+        summary: 'قوالب احترافية جاهزة لكتابة مقال (Cause/Effect, Opinion) ورسالة رسمية وتقرير للحصول على نقطة عالية.',
+        objectives: [
+          'تنظيم الموضوع إلى فقرات متماسكة: Introduction / Body / Conclusion.',
+          'استعمال روابط فقرات أكاديمية ترفع علامة الـ Coherence.'
+        ],
+        sections: [
+          {
+            heading: 'Template: Cause / Effect / Solution Essay',
+            html: `
+              <div class="ltr-block p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-sm space-y-2 leading-relaxed">
+                <p><strong>[Introduction]</strong> Nowadays, <em>[TOPIC]</em> has become one of the most pressing issues facing modern society. This phenomenon is caused by several factors and has serious consequences on individuals and communities.</p>
+                <p><strong>[Body 1 — Causes]</strong> To begin with, the main cause of <em>[TOPIC]</em> is ... Furthermore, another crucial factor is ... For instance, ...</p>
+                <p><strong>[Body 2 — Effects / Solutions]</strong> Consequently, this leads to ... However, to tackle this problem effectively, governments and citizens should cooperate to ... First, ... Second, ...</p>
+                <p><strong>[Conclusion]</strong> To sum up, although <em>[TOPIC]</em> poses major challenges, taking practical measures today will certainly guarantee a brighter future for coming generations.</p>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-2">نصيحة للامتحان: راجع الإملاء، الأزمنة، وأدوات الترقيم (Capital letters &amp; periods) وابتعد عن الجمل الطويلة المعقدة.</p>
+            `
+          }
+        ],
+        mistakes: [
+          'Writing one giant paragraph instead of splitting into 3–4 clear paragraphs.'
+        ],
+        exercise: {
+          q: 'What are the 3 key parts of a Formal Email/Letter?',
+          a: `
+            <p class="ltr-block">1) Formal Greeting (<em>Dear Sir/Madam,</em>) • 2) Clear Body (Purpose → Details → Request/Action) • 3) Formal Sign-off (<em>Yours faithfully,</em> if you don't know the name / <em>Yours sincerely,</em> if you do).</p>
+          `
+        }
+      }
+    ];
+
+    // =========================================================
+    // DATA: EXAMS WITH STEP-BY-STEP CORRECTIONS
+    // =========================================================
+    const EXAMS = [
+      {
+        id: 'exam-math-2024',
+        subject: 'math',
+        year: '2024',
+        session: 'الدورة العادية (نموذج محاكٍ)',
+        title: 'الرياضيات — مسلك ع.ف / ع.ح.أ',
+        duration: '3 ساعات',
+        points: '20 نقطة',
+        exercises: [
+          {
+            title: 'التمرين 1: المتتاليات العددية (3 نقط)',
+            question: `
+              <p>نعتبر المتتالية العددية <span class="math-box">(u<sub>n</sub>)</span> المعرفة بـ <span class="math-box">u<sub>0</sub> = 0</span> و لكل n من ℕ:</p>
+              <div class="math-box my-2">u<sub>n+1</sub> = <span class="frac"><span>3u<sub>n</sub> + 2</span><span>u<sub>n</sub> + 4</span></span></div>
+              <ol class="list-decimal list-inside space-y-1 text-sm">
+                <li>بيّن بالترجع أن لكل n من ℕ: <span class="math-box">0 ≤ u<sub>n</sub> &lt; 1</span>.</li>
+                <li>تحقق أن <span class="math-box">u<sub>n+1</sub> - u<sub>n</sub> = <span class="frac"><span>(1 - u<sub>n</sub>)(u<sub>n</sub> + 2)</span><span>u<sub>n</sub> + 4</span></span></span> واستنتج أن <span class="math-box">(u<sub>n</sub>)</span> متقاربة.</li>
+                <li>نضع <span class="math-box">v<sub>n</sub> = <span class="frac"><span>u<sub>n</sub> - 1</span><span>u<sub>n</sub> + 2</span></span></span>. بيّن أن <span class="math-box">(v<sub>n</sub>)</span> هندسية أساسها <span class="math-box">q = 2/5</span> ثم احسب <span class="math-box">lim u<sub>n</sub></span>.</li>
+              </ol>
+            `,
+            correction: `
+              <p><strong>1) البرهان بالترجع (u₀ = 0):</strong></p>
+              <p>من أجل n = 0: لدينا <span class="math-box">0 ≤ 0 &lt; 1</span> صحيحة. نفترض <span class="math-box">0 ≤ u<sub>n</sub> &lt; 1</span>. نحسب <span class="math-box">u<sub>n+1</sub> - 1 = (2u<sub>n</sub> - 2)/(u<sub>n</sub> + 4) = 2(u<sub>n</sub> - 1)/(u<sub>n</sub> + 4) &lt; 0</span> إذن <span class="math-box">u<sub>n+1</sub> &lt; 1</span>، وواضح أن <span class="math-box">u<sub>n+1</sub> &gt; 0</span>. منه النتيجة.</p>
+              <p class="mt-2"><strong>2) الرتابة والتقارب:</strong></p>
+              <p class="math-box">u<sub>n+1</sub> - u<sub>n</sub> = <span class="frac"><span>3u<sub>n</sub> + 2 - u<sub>n</sub>² - 4u<sub>n</sub></span><span>u<sub>n</sub> + 4</span></span> = <span class="frac"><span>-u<sub>n</sub>² - u<sub>n</sub> + 2</span><span>u<sub>n</sub> + 4</span></span> = <span class="frac"><span>(1 - u<sub>n</sub>)(u<sub>n</sub> + 2)</span><span>u<sub>n</sub> + 4</span></span> ≥ 0</p>
+              <p>المتتالية تزايدية ومكبورة بـ 1 فهي متقاربة.</p>
+              <p class="mt-2"><strong>3) المتتالية المساعدة:</strong></p>
+              <p class="math-box">v<sub>n+1</sub> = <span class="frac"><span>u<sub>n+1</sub> - 1</span><span>u<sub>n+1</sub> + 2</span></span> = <span class="frac"><span>2(u<sub>n</sub> - 1)</span><span>5(u<sub>n</sub> + 2)</span></span> = <span class="frac"><span>2</span><span>5</span></span> v<sub>n</sub></p>
+              <p>ومنه <span class="math-box">v<sub>n</sub> = -(1/2)(2/5)<sup>n</sup> ⇒ lim v<sub>n</sub> = 0 ⇒ lim u<sub>n</sub> = 1</span>.</p>
+            `
+          },
+          {
+            title: 'التمرين 2: الأعداد العقدية (3 نقط)',
+            question: `
+              <p>في المستوى العقدي نعتبر النقطتين <span class="math-box">A(a)</span> و <span class="math-box">B(b)</span> بحيث <span class="math-box">a = 1 + i√3</span> و <span class="math-box">b = -1 + i√3</span>.</p>
+              <ol class="list-decimal list-inside space-y-1 text-sm">
+                <li>اكتب a و b على الشكل الأسي.</li>
+                <li>ليكن R الدوران الذي مركزه O وزاويته <span class="math-box">π/3</span>. تحقق أن <span class="math-box">R(A) = B</span> واستنتج طبيعة المثلث OAB.</li>
+              </ol>
+            `,
+            correction: `
+              <p><strong>1) الشكل الأسي:</strong></p>
+              <p class="math-box">|a| = √(1 + 3) = 2 ⇒ a = 2(<span class="frac"><span>1</span><span>2</span></span> + i<span class="frac"><span>√3</span><span>2</span></span>) = 2e<sup>iπ/3</sup></p>
+              <p class="math-box">|b| = 2 ⇒ b = 2(-<span class="frac"><span>1</span><span>2</span></span> + i<span class="frac"><span>√3</span><span>2</span></span>) = 2e<sup>i2π/3</sup></p>
+              <p class="mt-2"><strong>2) الدوران وطبيعة المثلث:</strong></p>
+              <p class="math-box">e<sup>iπ/3</sup> · a = e<sup>iπ/3</sup> · 2e<sup>iπ/3</sup> = 2e<sup>i2π/3</sup> = b ⇒ R(A) = B</p>
+              <p>إذن <span class="math-box">OA = OB</span> و <span class="math-box">(OA⃗, OB⃗) ≡ π/3 [2π]</span>، ومنه المثلث OAB <strong>متساوي الأضلاع</strong>.</p>
+            `
+          },
+          {
+            title: 'التمرين 3: مسألة الدالة الأسية (مختصرة • 8 نقط)',
+            question: `
+              <p>نعتبر الدالة f المعرفة على ℝ بـ: <span class="math-box">f(x) = x + (x - 1)e<sup>-x</sup></span>.</p>
+              <ol class="list-decimal list-inside space-y-1 text-sm">
+                <li>احسب <span class="math-box">lim<sub>x→+∞</sub> f(x)</span> ثم بيّن أن المستقيم (Δ): <span class="math-box">y = x</span> مقارب مائل بجوار +∞.</li>
+                <li>احسب <span class="math-box">f'(x)</span> وبيّن أن <span class="math-box">f'(x) = 1 + (2 - x)e<sup>-x</sup></span>.</li>
+              </ol>
+            `,
+            correction: `
+              <p><strong>1) النهاية والمقارب المائل:</strong></p>
+              <p class="math-box">lim<sub>x→+∞</sub> (x - 1)e<sup>-x</sup> = lim<sub>x→+∞</sub> <span class="frac"><span>x</span><span>e<sup>x</sup></span></span> - <span class="frac"><span>1</span><span>e<sup>x</sup></span></span> = 0 ⇒ lim<sub>x→+∞</sub> f(x) = +∞</p>
+              <p>بما أن <span class="math-box">lim<sub>x→+∞</sub> [f(x) - x] = 0</span> فإن (Δ): y = x مقارب مائل لـ (Cf) بجوار +∞.</p>
+              <p class="mt-2"><strong>2) المشتقة:</strong></p>
+              <p class="math-box">f'(x) = 1 + [1·e<sup>-x</sup> + (x - 1)(-e<sup>-x</sup>)] = 1 + (1 - x + 1)e<sup>-x</sup> = 1 + (2 - x)e<sup>-x</sup></p>
+            `
+          }
+        ]
+      },
+      {
+        id: 'exam-pc-2024',
+        subject: 'pc',
+        year: '2024',
+        session: 'الدورة العادية (نموذج محاكٍ)',
+        title: 'الفيزياء والكيمياء — مسلك ع.ف',
+        duration: '3 ساعات',
+        points: '20 نقطة',
+        exercises: [
+          {
+            title: 'التمرين 1: الكيمياء — دراسة محلول حمض الإيثانويك (7 نقط)',
+            question: `
+              <p>نحضر محلولاً (S) لحمض الإيثانويك <span class="math-box">CH₃COOH</span> تركيزه <span class="math-box">C = 10⁻² mol/L</span> وحجمه V. أعطى قياس pH القيمة <span class="math-box">pH = 3,4</span>.</p>
+              <ol class="list-decimal list-inside space-y-1 text-sm">
+                <li>اكتب معادلة تفاعل الحمض مع الماء.</li>
+                <li>احسب نسبة التقدم النهائي τ. هل التفاعل كلي؟</li>
+                <li>احسب قيمة ثابتة التوازن K المقرونة بهذا التفاعل.</li>
+              </ol>
+            `,
+            correction: `
+              <p><strong>1) المعادلة:</strong> <span class="math-box">CH₃COOH<sub>(aq)</sub> + H₂O<sub>(l)</sub> ⇄ CH₃COO⁻<sub>(aq)</sub> + H₃O⁺<sub>(aq)</sub></span></p>
+              <p><strong>2) نسبة التقدم النهائي:</strong> <span class="math-box">τ = [H₃O⁺]<sub>f</sub> / C = 10<sup>-pH</sup> / C = 10<sup>-3,4</sup> / 10<sup>-2</sup> = 0,0398 ≈ 4%</span>. بما أن <span class="math-box">τ &lt; 1</span> فالتفاعل <strong>محدود</strong>.</p>
+              <p><strong>3) ثابتة التوازن:</strong> <span class="math-box">K = <span class="frac"><span>[H₃O⁺]<sub>f</sub>²</span><span>C - [H₃O⁺]<sub>f</sub></span></span> = <span class="frac"><span>(10⁻³·⁴)²</span><span>10⁻² - 10⁻³·⁴</span></span> ≈ 1,65×10⁻⁵</span>.</p>
+            `
+          },
+          {
+            title: 'التمرين 2: الكهرباء — ثنائي القطب RC (5 نقط)',
+            question: `
+              <p>دارة مكونة على التوالي من مولد توتر E = 12 V وموصل أومي R = 1 kΩ ومكثف سعته C. نغلق القاطع عند t = 0. يعطي المماس للمنحنى u_C(t) عند t = 0 تقاطعاً مع المقارب الأفقي u_C = 12 V عند اللحظة t = 20 ms.</p>
+              <ol class="list-decimal list-inside space-y-1 text-sm">
+                <li>أثبت المعادلة التفاضلية التي يحققها التوتر u_C(t).</li>
+                <li>حدد قيمة ثابتة الزمن τ واستنتج سعة المكثف C.</li>
+              </ol>
+            `,
+            correction: `
+              <p><strong>1) المعادلة التفاضلية:</strong> حسب قانون إضافية التوترات: <span class="math-box">u<sub>R</sub> + u<sub>C</sub> = E</span>. مع <span class="math-box">u<sub>R</sub> = R·i = RC·(du<sub>C</sub>/dt)</span> نجد: <span class="math-box">u<sub>C</sub> + RC·<span class="frac"><span>du<sub>C</sub></span><span>dt</span></span> = E</span>.</p>
+              <p><strong>2) ثابتة الزمن والسعة:</strong> نقطة تقاطع المماس عند t = 0 مع المقارب الأفقي توافق <span class="math-box">τ = 20 ms = 0,02 s</span>.</p>
+              <p class="math-box">C = <span class="frac"><span>τ</span><span>R</span></span> = <span class="frac"><span>0,02</span><span>1000</span></span> = 2×10⁻⁵ F = 20 μF</p>
+            `
+          }
+        ]
+      },
+      {
+        id: 'exam-svt-2023',
+        subject: 'svt',
+        year: '2023',
+        session: 'الدورة العادية (نموذج محاكٍ)',
+        title: 'علوم الحياة والأرض — مسلك ع.ح.أ / ع.ف',
+        duration: '3 ساعات',
+        points: '20 نقطة',
+        exercises: [
+          {
+            title: 'المكون 1: استرداد المعارف (5 نقط)',
+            question: `
+              <p>1) عرّف بإيجاز: <strong>انحلال الكليكوز</strong> — <strong>الرابطة الببتيدية</strong>.</p>
+              <p>2) أجب بصحيح أو خطأ مع التصحيح: «تتم مرحلة حلقة كريبس داخل الجبلة الشفافة في غياب الأوكسجين.»</p>
+            `,
+            correction: `
+              <p><strong>1) التعاريف:</strong></p>
+              <ul class="list-disc list-inside text-sm space-y-1">
+                <li><strong>انحلال الكليكوز:</strong> سلسلة تفاعلات لا-هوائية تتم في الجبلة الشفافة يتم خلالها هدم جزيئة كليكوز واحدة إلى جزيئتين من حمض البيروفيك مع إنتاج 2 ATP و 2 NADH,H⁺.</li>
+                <li><strong>الرابطة الببتيدية:</strong> رابطة تساهمية تربط بين حمضين أمينيين متتاليين خلال الترجمة لتشكيل السلسلة الببتيدية.</li>
+              </ul>
+              <p class="mt-2"><strong>2) خطأ:</strong> تتم حلقة كريبس داخل <strong>الماتريس</strong> (داخل الميتوكوندري) وفي وجود الأوكسجين (مسلك حي-هوائي).</p>
+            `
+          },
+          {
+            title: 'المكون 2: الاستدلال العلمي — وراثة بشرية (6 نقط)',
+            question: `
+              <p>في شجرة نسب عائلة مصابة بمرض وراثي، نلاحظ أن أبوين سليمين أنجبا بنتاً مصابة.</p>
+              <ol class="list-decimal list-inside space-y-1 text-sm">
+                <li>هل الحليل المسؤول عن المرض سائد أم متنحي؟ علّل.</li>
+                <li>هل المورثة محمولة على الصبغي الجنسي X أم على صبغي لاجنسي؟ علّل.</li>
+              </ol>
+            `,
+            correction: `
+              <p><strong>1) السيادة والتنحي:</strong> الحليل المسبب للمرض <strong>متنحي (m)</strong> لأن الأبوين سليمين (حاملين للحليل السائد السليم N) وأنجبا بنتاً مصابة (مما يعني أن الحليل كان مقنعاً لديهما).</p>
+              <p><strong>2) التموضع الصبغي:</strong> المورثة محمولة على <strong>صبغي لاجنسي</strong>؛ لو كانت محمولة على X لكانت البنت المصابة (<span class="math-box">X<sup>m</sup>X<sup>m</sup></span>) قد ورثت صبغياً <span class="math-box">X<sup>m</sup></span> من أبيها، فيكون الأب مصاباً حتماً، وهذا يخالف المعطى (الأب سليم).</p>
+            `
+          }
+        ]
+      },
+      {
+        id: 'exam-philo-2024',
+        subject: 'philo',
+        year: '2024',
+        session: 'الدورة العادية (نموذج محاكٍ)',
+        title: 'الفلسفة — جميع الشعب العلمية',
+        duration: '2 ساعات',
+        points: '20 نقطة',
+        exercises: [
+          {
+            title: 'الموضوع المقترح (السؤال الإشكالي المفتوح)',
+            question: `
+              <p class="font-semibold text-base text-center py-3 px-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">« هل وجود الغير ضروري لوجود الأنا؟ »</p>
+              <p class="text-sm text-[var(--muted-foreground)] mt-2">اكتب إنشاءً فلسفياً متماسكاً تحلل فيه هذا السؤال وتناقشه وفق المنهجية المعتمدة.</p>
+            `,
+            correction: `
+              <div class="space-y-2 text-sm">
+                <p><strong>• الفهم (4 نقط):</strong> تأطير السؤال ضمن مجزوءة <em>الوضع البشري</em>، مفهوم <em>الغير</em>، محور <em>وجود الغير</em>. إبراز المفارقة: الأنا ذات واعية مكتفية بذاتها ظاهرياً، لكنها في الواقع لا تتأكد من وجودها إلا بحضور الآخرين. صياغة الإشكال: هل الأنا قادرة على تحقيق وعيها بذاتها بمعزل عن الغير أم أن وجود الغير شرط أنطولوجي ومعرفي ضروري؟</p>
+                <p><strong>• التحليل (5 نقط):</strong> تحليل أداة الاستفهام «هل» والمفاهيم (الأنا، الغير، الوجود، الضرورة). استخراج الأطروحة المفترضة: <em>نعم، وجود الغير ضروري لوجود الأنا</em> وتدعيمها بأمثلة (اللغة، التربية، الاعتراف الاجتماعي، المشاعر كالخجل).</p>
+                <p><strong>• المناقشة (5 نقط):</strong> تأييد الأطروحة مع <strong>جان بول سارتر</strong> (الغير وسيط ضروري بيني وبين نفسي، مثال الخجل) و<strong>هيغل</strong> (جدلية السيد والعبد، الصراع من أجل الاعتراف). ثم معارضة/تقييد الأطروحة مع <strong>روني ديكارت</strong> (تجربة الكوجيطو والشك المنهجي: الأنا تدرك وجودها يقينياً بالفكر وحده، ووجود الغير افتراضي أو ثانوي).</p>
+                <p><strong>• التركيب (3 نقط) + الشكل (3 نقط):</strong> خلاصة أن الأنا تجمع بين الوعي الذاتي المستقل وبين الحاجة التفاعلية للغير، فهما وجهان متكاملان للوجود البشري.</p>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'exam-eng-2023',
+        subject: 'eng',
+        year: '2023',
+        session: 'الدورة الاستدراكية (نموذج محاكٍ)',
+        title: 'English — Science & Humanities',
+        duration: '2 ساعات',
+        points: '20 نقطة',
+        exercises: [
+          {
+            title: 'Part 1: Language Practice (7 pts)',
+            question: `
+              <div class="ltr-block space-y-2 text-sm">
+                <p><strong>A. Put the verbs in brackets in the correct form:</strong></p>
+                <p>1. By the end of next June, Youssef (graduate) __________ from high school.</p>
+                <p>2. My sister suggested (visit) __________ Marrakech during the spring holidays.</p>
+                <p><strong>B. Rewrite the sentences beginning with the words given:</strong></p>
+                <p>3. "I will send you the report tomorrow," Karim told me. → Karim told me that __________.</p>
+                <p>4. They launched a new digital platform last week. → A new digital platform __________.</p>
+              </div>
+            `,
+            correction: `
+              <div class="ltr-block space-y-1.5 text-sm">
+                <p>1. <strong>will have graduated</strong> <span class="text-[var(--muted-foreground)]">(Future Perfect — "By the end of...")</span></p>
+                <p>2. <strong>visiting</strong> <span class="text-[var(--muted-foreground)]">(Gerund after "suggest")</span></p>
+                <p>3. Karim told me that <strong>he would send me the report the following day / the next day</strong>.</p>
+                <p>4. A new digital platform <strong>was launched (by them) last week</strong>.</p>
+              </div>
+            `
+          },
+          {
+            title: 'Part 2: Writing Prompt (6 pts — Model Answer)',
+            question: `
+              <div class="ltr-block text-sm">
+                <p>Write a short paragraph (80–120 words) about <strong>the benefits of learning foreign languages</strong> for Moroccan students.</p>
+              </div>
+            `,
+            correction: `
+              <div class="ltr-block text-sm p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] leading-relaxed">
+                <p>Learning foreign languages brings numerous advantages to Moroccan students in today's interconnected world. First, it opens doors to higher education opportunities and scholarships abroad, especially in science and technology. Second, speaking languages such as English and French significantly increases employability, as international companies always seek multilingual candidates. Moreover, learning a new language improves memory, problem-solving skills, and cultural awareness, helping youth communicate respectfully with people from diverse backgrounds. In conclusion, mastering foreign languages is not only an academic asset but also a key to personal and professional success.</p>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'exam-math-2022',
+        subject: 'math',
+        year: '2022',
+        session: 'الدورة العادية (نموذج محاكٍ)',
+        title: 'الرياضيات — الاحتمالات والتكامل',
+        duration: '3 ساعات',
+        points: '20 نقطة',
+        exercises: [
+          {
+            title: 'تمرين الاحتمالات (3 نقط)',
+            question: `
+              <p>يحتوي صندوق على 4 كرات حمراء و 6 كرات بيضاء لا يمكن التمييز بينها باللمس. نسحب عشوائياً وفي آن واحد كرتين من الصندوق.</p>
+              <ol class="list-decimal list-inside text-sm space-y-1">
+                <li>احسب احتمال الحدث A: «الحصول على كرتين حمراوين».</li>
+                <li>احسب احتمال الحدث B: «الحصول على كرتين من نفس اللون».</li>
+                <li>احسب احتمال الحدث C: «الحصول على كرة حمراء واحدة على الأقل».</li>
+              </ol>
+            `,
+            correction: `
+              <p>عدد الإمكانيات الكلي (تآلفات لأن السحب في آن واحد):</p>
+              <p class="math-box">card(Ω) = C<sub>10</sub>² = (10 × 9) / 2 = 45</p>
+              <p class="math-box">1) P(A) = C<sub>4</sub>² / 45 = 6 / 45 = 2 / 15</p>
+              <p class="math-box">2) P(B) = (C<sub>4</sub>² + C<sub>6</sub>²) / 45 = (6 + 15) / 45 = 21 / 45 = 7 / 15</p>
+              <p class="math-box">3) P(C) = 1 - P(C̄) = 1 - (C<sub>6</sub>² / 45) = 1 - 15/45 = 30/45 = 2/3</p>
+            `
+          }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // DATA: QUICK QUIZ
+    // =========================================================
+    const QUIZ_QUESTIONS = [
+      {
+        subject: 'math',
+        q: 'ما هي قيمة النهاية الاعتيادية: lim_{x→+∞} ln(x) / x ؟',
+        options: ['+∞', '0', '1', '-∞'],
+        correct: 1,
+        explain: 'حسب قواعد التزايد المقارن، نمو x أسرع بكثير من ln(x) بجوار +∞، لذا النهاية تساوي 0.'
+      },
+      {
+        subject: 'math',
+        q: 'إذا كانت الدالة f متصلة ورتيبة قطعا على [a,b] و f(a)×f(b) < 0، فإن المعادلة f(x)=0:',
+        options: ['لا تقبل أي حل', 'تقبل حلين متميزين', 'تقبل حلاً وحيداً α في ]a,b[', 'تكون متقاربة نحو a'],
+        correct: 2,
+        explain: 'هذه هي مبرهنة القيم الوسيطية (TVI) في حالة وجود حل وحيد.'
+      },
+      {
+        subject: 'pc',
+        q: 'العلاقة الصحيحة التي تربط عمر النصف t_{1/2} بثابتة النشاط الإشعاعي λ هي:',
+        options: ['t_{1/2} = λ · ln(2)', 't_{1/2} = ln(2) / λ', 't_{1/2} = 1 / λ', 't_{1/2} = 2 · λ'],
+        correct: 1,
+        explain: 'عند اللحظة t_{1/2} يكون N(t_{1/2}) = N₀/2، أي e^{-λt_{1/2}} = 1/2 ومنه t_{1/2} = ln(2)/λ.'
+      },
+      {
+        subject: 'pc',
+        q: 'في دارة RC، وحدة ثابتة الزمن τ = R × C في النظام العالمي هي:',
+        options: ['الأوم (Ω)', 'الفاراد (F)', 'الثانية (s)', 'الهرتز (Hz)'],
+        correct: 2,
+        explain: 'تحليل الأبعاد يعطي [τ] = [R][C] = (U/I)·(I·T/U) = T أي الثانية (s).'
+      },
+      {
+        subject: 'svt',
+        q: 'ما هي الحصيلة الطاقية (ATP) الناتجة عن التخمر اللبني لجزيئة واحدة من الكليكوز؟',
+        options: ['38 ATP', '36 ATP', '2 ATP', '4 ATP'],
+        correct: 2,
+        explain: 'التخمر يهدم الكليكوز جزئياً في غياب O₂ داخل الجبلة الشفافة فينتج 2 ATP فقط.'
+      },
+      {
+        subject: 'svt',
+        q: 'أي الخلايا المناعية تُعد محور التعاون الخلوي بإفراز الأنتيرلوكين 2 (IL2)؟',
+        options: ['البلعميات الكبيرة', 'اللمفاويات المساعدة LT4 / LTh', 'البلزميات', 'كريات الدم الحمراء'],
+        correct: 1,
+        explain: 'تفرز LTh الأنتيرلوكين 2 الذي ينشط تكاثر وتفريق كل من LB و LT8.'
+      },
+      {
+        subject: 'philo',
+        q: 'أي فيلسوف يؤسس هوية الشخص على "الفكر والوعي الخالص" (الكوجيطو)؟',
+        options: ['روني ديكارت', 'كارل ماركس', 'نيتشه', 'دوركايم'],
+        correct: 0,
+        explain: 'يقول ديكارت: "أنا أفكر إذن أنا موجود" جاعلاً الفكر جوهر الذات.'
+      },
+      {
+        subject: 'philo',
+        q: 'يُعرف الفيلسوف الألماني ماكس فيبر الدولة بأنها المؤسسة التي تحتكر:',
+        options: ['المعرفة العلمية', 'العنف المشروع', 'الأخلاق المطلقة', 'الثروة الاقتصادية'],
+        correct: 1,
+        explain: 'يميز ماكس فيبر الدولة بامتلاكها حق ممارسة العنف المادي المشروع لفرض القانون.'
+      },
+      {
+        subject: 'eng',
+        q: 'Choose the correct verb form: "I am really looking forward to ______ you soon."',
+        options: ['meet', 'to meet', 'meeting', 'met'],
+        correct: 2,
+        explain: 'After "look forward to", "to" is a preposition, so it must be followed by a Gerund (V-ing).'
+      },
+      {
+        subject: 'eng',
+        q: 'Which linker MUST be followed by a noun phrase or V-ing (not a full clause)?',
+        options: ['Although', 'Because', 'Despite', 'Even though'],
+        correct: 2,
+        explain: '"Despite" and "in spite of" are followed by a noun phrase or V-ing, unlike "although".'
+      }
+    ];
+
+    // =========================================================
+    // STATE (Persisted via localStorage)
+    // =========================================================
+    const STORAGE_KEY = 'bac_maroc_state_v1';
+    let state = {
+      completedLessons: [],
+      bookmarks: [],
+      solvedExams: []
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved.completedLessons) state.completedLessons = saved.completedLessons;
+      if (saved.bookmarks) state.bookmarks = saved.bookmarks;
+      if (saved.solvedExams) state.solvedExams = saved.solvedExams;
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateGlobalStats();
+    }
+
+    let currentView = 'home';
+    let lessonSubjectFilter = 'all';
+    let examSubjectFilter = 'all';
+    let quizSubjectFilter = 'all';
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // =========================================================
+    // HELPERS
+    // =========================================================
+    function getSubject(id) {
+      return SUBJECTS.find(s => s.id === id) || SUBJECTS[0];
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function updateGlobalStats() {
+      document.getElementById('statTotalLessons').textContent = LESSONS.length;
+      document.getElementById('statTotalExams').textContent = EXAMS.length;
+      document.getElementById('statTotalQuiz').textContent = QUIZ_QUESTIONS.length;
+      const pct = LESSONS.length ? Math.round((state.completedLessons.length / LESSONS.length) * 100) : 0;
+      document.getElementById('statProgressPct').textContent = pct + '%';
+      document.getElementById('statProgressBar').style.width = pct + '%';
+      document.getElementById('bookmarkCountNav').textContent = state.bookmarks.length;
+    }
+
+    // =========================================================
+    // NAVIGATION
+    // =========================================================
+    function navigate(view, subjectId = null) {
+      currentView = view;
+      ['home', 'lessons', 'exams', 'quiz', 'bookmarks'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.classList.toggle('bg-[var(--primary)]', active);
+        btn.classList.toggle('text-[var(--primary-foreground)]', active);
+        btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+        btn.classList.toggle('hover:text-[var(--foreground)]', !active);
+      });
+
+      if (view === 'lessons') {
+        if (subjectId) lessonSubjectFilter = subjectId;
+        closeLessonDetail();
+        renderSubjectTabs('lessonSubjectTabs', lessonSubjectFilter, (id) => {
+          lessonSubjectFilter = id;
+          closeLessonDetail();
+          renderLessonsList();
+        });
+        renderLessonsList();
+      } else if (view === 'exams') {
+        if (subjectId) examSubjectFilter = subjectId;
+        closeExamDetail();
+        renderSubjectTabs('examSubjectTabs', examSubjectFilter, (id) => {
+          examSubjectFilter = id;
+          closeExamDetail();
+          renderExamsList();
+        });
+        renderExamsList();
+      } else if (view === 'quiz') {
+        if (subjectId) quizSubjectFilter = subjectId;
+        renderSubjectTabs('quizSubjectTabs', quizSubjectFilter, (id) => {
+          quizSubjectFilter = id;
+          resetQuiz();
+        });
+        renderQuiz();
+      } else if (view === 'bookmarks') {
+        renderBookmarks();
+      } else if (view === 'home') {
+        renderHome();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSubjectTabs(containerId, activeId, onClickFn) {
+      const container = document.getElementById(containerId);
+      const items = [{ id: 'all', name: 'الكل', icon: '📚' }, ...SUBJECTS];
+      container.innerHTML = items.map(s => {
+        const isActive = s.id === activeId;
+        return `<button data-tab="${s.id}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors shrink-0 border ${
+          isActive
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+        }"><span>${s.icon}</span><span>${s.name}</span></button>`;
+      }).join('');
+      container.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          onClickFn(btn.dataset.tab);
+          renderSubjectTabs(containerId, btn.dataset.tab, onClickFn);
+        };
+      });
+    }
+
+    // =========================================================
+    // HOME RENDER
+    // =========================================================
+    function renderHome() {
+      updateGlobalStats();
+      const grid = document.getElementById('homeSubjectsGrid');
+      grid.innerHTML = SUBJECTS.map(s => {
+        const subjLessons = LESSONS.filter(l => l.subject === s.id);
+        const doneCount = subjLessons.filter(l => state.completedLessons.includes(l.id)).length;
+        const examCount = EXAMS.filter(e => e.subject === s.id).length;
+        const pct = subjLessons.length ? Math.round((doneCount / subjLessons.length) * 100) : 0;
+        return `
+          <div class="subject-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 flex flex-col justify-between gap-4 cursor-pointer" onclick="navigate('lessons', '${s.id}')">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center text-lg font-bold shrink-0" style="background: color-mix(in srgb, var(${s.colorVar}) 18%, transparent); color: var(${s.colorVar});">
+                  ${s.icon}
+                </div>
+                <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)] font-medium">${s.coeff}</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-[var(--foreground)]">${s.name}</h3>
+                <div class="text-xs text-[var(--muted-foreground)] font-medium mb-1.5 ltr-block inline-block">${s.sub}</div>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${s.desc}</p>
+              </div>
+            </div>
+            <div class="space-y-2.5 pt-3 border-t border-[var(--card-border)]">
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                <span>${subjLessons.length} دروس • ${examCount} امتحانات</span>
+                <span class="font-bold text-[var(--foreground)] tabular-nums">${doneCount}/${subjLessons.length} مكتمل</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-[var(--background)] overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: var(${s.colorVar});"></div>
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button onclick="event.stopPropagation(); navigate('lessons', '${s.id}')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90">الدروس</button>
+                <button onclick="event.stopPropagation(); navigate('exams', '${s.id}')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]">الامتحانات</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const examsPreview = document.getElementById('homeExamsPreview');
+      examsPreview.innerHTML = EXAMS.slice(0, 3).map(e => renderExamCardHtml(e)).join('');
+    }
+
+    // =========================================================
+    // LESSONS RENDER & READER
+    // =========================================================
+    function renderLessonCardHtml(l) {
+      const s = getSubject(l.subject);
+      const isDone = state.completedLessons.includes(l.id);
+      const isFav = state.bookmarks.includes(l.id);
+      return `
+        <article class="subject-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 flex flex-col justify-between gap-4 cursor-pointer" onclick="openLessonDetail('${l.id}')">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background: color-mix(in srgb, var(${s.colorVar}) 16%, transparent); color: var(${s.colorVar});">${s.name}</span>
+              <div class="flex items-center gap-1.5">
+                ${isDone ? `<span class="text-xs font-medium text-[var(--success)]">✓ متقن</span>` : ''}
+                <button onclick="event.stopPropagation(); toggleBookmark('${l.id}')" class="p-1 rounded-md hover:bg-[var(--background)] text-sm leading-none" title="حفظ في المفضلة" aria-label="حفظ في المفضلة">
+                  ${isFav ? '⭐' : '☆'}
+                </button>
+              </div>
+            </div>
+            <h3 class="font-bold text-base text-[var(--foreground)] leading-snug">${l.title}</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${l.summary}</p>
+          </div>
+          <div class="flex items-center justify-between text-xs pt-3 border-t border-[var(--card-border)]">
+            <span class="text-[var(--muted-foreground)]">${l.tag} • ${l.duration}</span>
+            <span class="font-semibold text-[var(--primary)]">قراءة الملخص ←</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderLessonsList() {
+      const q = (document.getElementById('lessonSearchInput').value || '').trim().toLowerCase();
+      const filtered = LESSONS.filter(l => {
+        const matchSubj = lessonSubjectFilter === 'all' || l.subject === lessonSubjectFilter;
+        const matchQ = !q || l.title.toLowerCase().includes(q) || l.summary.toLowerCase().includes(q) || l.tag.toLowerCase().includes(q);
+        return matchSubj && matchQ;
+      });
+      const container = document.getElementById('lessonsMasterView');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="col-span-full text-center py-12 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--muted-foreground)]">لم يتم العثور على دروس تطابق بحثك.</div>`;
+        return;
+      }
+      container.innerHTML = filtered.map(renderLessonCardHtml).join('');
+    }
+
+    function openLessonDetail(id) {
+      const l = LESSONS.find(x => x.id === id);
+      if (!l) return;
+      if (currentView !== 'lessons') {
+        currentView = 'lessons';
+        ['home', 'lessons', 'exams', 'quiz', 'bookmarks'].forEach(v => {
+          document.getElementById('view-' + v).classList.toggle('hidden', v !== 'lessons');
+        });
+      }
+      const s = getSubject(l.subject);
+      const isDone = state.completedLessons.includes(l.id);
+      const isFav = state.bookmarks.includes(l.id);
+
+      document.getElementById('lessonsMasterView').classList.add('hidden');
+      const detail = document.getElementById('lessonDetailView');
+      detail.classList.remove('hidden');
+      detail.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+          <button onclick="closeLessonDetail()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium hover:border-[var(--primary)]">
+            → العودة إلى قائمة الدروس
+          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleBookmark('${l.id}'); openLessonDetail('${l.id}')" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:border-[var(--primary)]">
+              ${isFav ? '⭐ محفوظ في المفضلة' : '☆ حفظ في المفضلة'}
+            </button>
+            <button onclick="toggleCompleteLesson('${l.id}'); openLessonDetail('${l.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold ${
+              isDone ? 'bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/40' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+            }">
+              ${isDone ? '✓ تم إتقان الدرس' : 'تعليم كـ «تم الإتقان»'}
+            </button>
+            <button onclick="window.print()" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:border-[var(--primary)]">
+              طباعة الملخص
+            </button>
+          </div>
+        </div>
+
+        <article class="print-area rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-8 space-y-6">
+          <div class="space-y-2 border-b border-[var(--card-border)] pb-5">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-semibold px-2.5 py-1 rounded-full" style="background: color-mix(in srgb, var(${s.colorVar}) 16%, transparent); color: var(${s.colorVar});">${s.name}</span>
+              <span class="text-[var(--muted-foreground)]">${l.tag}</span>
+              <span class="text-[var(--muted-foreground)]">• وقت المراجعة: ${l.duration}</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[var(--foreground)]">${l.title}</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${l.summary}</p>
+          </div>
+
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-4">
+            <h3 class="font-bold text-sm text-[var(--foreground)] mb-2">🎯 أهداف الدرس في الامتحان الوطني</h3>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-[var(--muted-foreground)] space-y-1">
+              ${l.objectives.map(o => `<li>${o}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="space-y-5">
+            ${l.sections.map(sec => `
+              <section class="space-y-2.5">
+                <h3 class="font-bold text-base sm:text-lg text-[var(--foreground)]">${sec.heading}</h3>
+                <div class="text-sm text-[var(--foreground)] leading-relaxed">${sec.html}</div>
+              </section>
+            `).join('')}
+          </div>
+
+          <div class="rounded-xl bg-[var(--warning)]/10 border border-[var(--warning)]/30 p-4 space-y-1.5">
+            <h3 class="font-bold text-sm text-[var(--foreground)]">⚠️ أخطاء شائعة يجب تجنبها</h3>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-[var(--foreground)]/90 space-y-1">
+              ${l.mistakes.map(m => `<li>${m}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-sm sm:text-base text-[var(--foreground)]">✏️ تمرين تطبيقي سريع</h3>
+              <button onclick="const el=document.getElementById('lessonExSol'); el.classList.toggle('hidden'); this.textContent = el.classList.contains('hidden') ? 'إظهار الحل النموذجي' : 'إخفاء الحل';" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold no-print">
+                إظهار الحل النموذجي
+              </button>
+            </div>
+            <p class="text-sm text-[var(--foreground)] leading-relaxed">${l.exercise.q}</p>
+            <div id="lessonExSol" class="hidden pt-3 mt-2 border-t border-[var(--border)] text-sm space-y-1.5 fade-in">
+              <div class="text-xs font-bold text-[var(--success)] mb-1">الحل النموذجي:</div>
+              ${l.exercise.a}
+            </div>
+          </div>
+        </article>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeLessonDetail() {
+      document.getElementById('lessonDetailView').classList.add('hidden');
+      document.getElementById('lessonsMasterView').classList.remove('hidden');
+    }
+
+    function toggleCompleteLesson(id) {
+      const idx = state.completedLessons.indexOf(id);
+      if (idx === -1) {
+        state.completedLessons.push(id);
+        showToast('أحسنت! تمت إضافة الدرس إلى إنجازاتك.');
+      } else {
+        state.completedLessons.splice(idx, 1);
+      }
+      saveState();
+      renderLessonsList();
+    }
+
+    function toggleBookmark(id) {
+      const idx = state.bookmarks.indexOf(id);
+      if (idx === -1) {
+        state.bookmarks.push(id);
+        showToast('تم حفظ الدرس في المفضلة.');
+      } else {
+        state.bookmarks.splice(idx, 1);
+        showToast('تمت إزالة الدرس من المفضلة.');
+      }
+      saveState();
+      if (currentView === 'lessons') renderLessonsList();
+      if (currentView === 'bookmarks') renderBookmarks();
+    }
+
+    // =========================================================
+    // EXAMS RENDER & DETAIL
+    // =========================================================
+    function renderExamCardHtml(e) {
+      const s = getSubject(e.subject);
+      const isSolved = state.solvedExams.includes(e.id);
+      return `
+        <article class="subject-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 flex flex-col justify-between gap-4 cursor-pointer" onclick="openExamDetail('${e.id}')">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background: color-mix(in srgb, var(${s.colorVar}) 16%, transparent); color: var(${s.colorVar});">${s.name}</span>
+              <span class="text-xs font-medium text-[var(--muted-foreground)] tabular-nums">${e.year}</span>
+            </div>
+            <h3 class="font-bold text-base text-[var(--foreground)]">${e.title}</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${e.session} • ${e.duration} • ${e.points}</p>
+          </div>
+          <div class="flex items-center justify-between text-xs pt-3 border-t border-[var(--card-border)]">
+            <span class="${isSolved ? 'text-[var(--success)] font-medium' : 'text-[var(--muted-foreground)]'}">
+              ${isSolved ? '✓ تم إنجازه' : `${e.exercises.length} تمارين مع التصحيح`}
+            </span>
+            <span class="font-semibold text-[var(--primary)]">فتح الامتحان ←</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderExamsList() {
+      const yr = document.getElementById('examYearFilter').value;
+      const filtered = EXAMS.filter(e => {
+        const matchSubj = examSubjectFilter === 'all' || e.subject === examSubjectFilter;
+        const matchYr = yr === 'all' || e.year === yr;
+        return matchSubj && matchYr;
+      });
+      const container = document.getElementById('examsMasterView');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="col-span-full text-center py-12 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--muted-foreground)]">لا توجد امتحانات مطابقة للفلتر المختار.</div>`;
+        return;
+      }
+      container.innerHTML = filtered.map(renderExamCardHtml).join('');
+    }
+
+    function openExamDetail(id) {
+      const e = EXAMS.find(x => x.id === id);
+      if (!e) return;
+      if (currentView !== 'exams') {
+        currentView = 'exams';
+        ['home', 'lessons', 'exams', 'quiz', 'bookmarks'].forEach(v => {
+          document.getElementById('view-' + v).classList.toggle('hidden', v !== 'exams');
+        });
+      }
+      const s = getSubject(e.subject);
+      const isSolved = state.solvedExams.includes(e.id);
+
+      document.getElementById('examsMasterView').classList.add('hidden');
+      const detail = document.getElementById('examDetailView');
+      detail.classList.remove('hidden');
+      detail.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+          <button onclick="closeExamDetail()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-medium hover:border-[var(--primary)]">
+            → العودة إلى قائمة الامتحانات
+          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleAllCorrections()" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:border-[var(--primary)]">
+              إظهار / إخفاء جميع التصحيحات
+            </button>
+            <button onclick="toggleSolvedExam('${e.id}'); openExamDetail('${e.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold ${
+              isSolved ? 'bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/40' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+            }">
+              ${isSolved ? '✓ أنجزت هذا الامتحان' : 'تعليم كمُنجز'}
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-7 space-y-6">
+          <div class="text-center border-b border-[var(--border)] pb-4 space-y-1">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">المملكة المغربية • نموذج تدريبي محاكٍ للامتحان الوطني الموحد</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--foreground)]">${e.title}</h2>
+            <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">${e.year} — ${e.session} | المدة: ${e.duration} | المعامل: ${s.coeff}</div>
+          </div>
+
+          <div class="space-y-5">
+            ${e.exercises.map((ex, i) => `
+              <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+                <div class="px-4 sm:px-5 py-3 bg-[var(--card)] border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-bold text-sm sm:text-base text-[var(--foreground)]">${ex.title}</h3>
+                  <button onclick="toggleExamSol(${i})" id="examSolBtn-${i}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] no-print">
+                    إظهار التصحيح
+                  </button>
+                </div>
+                <div class="p-4 sm:p-5 text-sm leading-relaxed space-y-2">
+                  ${ex.question}
+                </div>
+                <div id="examSol-${i}" class="exam-sol-box hidden px-4 sm:px-5 py-4 border-t border-[var(--border)] bg-[var(--success)]/5 text-sm leading-relaxed space-y-2 fade-in">
+                  <div class="font-bold text-xs text-[var(--success)]">✓ عناصر الإجابة والتصحيح المفصل:</div>
+                  ${ex.correction}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleExamSol(i) {
+      const box = document.getElementById('examSol-' + i);
+      const btn = document.getElementById('examSolBtn-' + i);
+      const isHidden = box.classList.toggle('hidden');
+      btn.textContent = isHidden ? 'إظهار التصحيح' : 'إخفاء التصحيح';
+    }
+
+    function toggleAllCorrections() {
+      const boxes = document.querySelectorAll('.exam-sol-box');
+      const anyHidden = Array.from(boxes).some(b => b.classList.contains('hidden'));
+      boxes.forEach((b, i) => {
+        b.classList.toggle('hidden', !anyHidden);
+        const btn = document.getElementById('examSolBtn-' + i);
+        if (btn) btn.textContent = anyHidden ? 'إخفاء التصحيح' : 'إظهار التصحيح';
+      });
+    }
+
+    function closeExamDetail() {
+      document.getElementById('examDetailView').classList.add('hidden');
+      document.getElementById('examsMasterView').classList.remove('hidden');
+    }
+
+    function toggleSolvedExam(id) {
+      const idx = state.solvedExams.indexOf(id);
+      if (idx === -1) {
+        state.solvedExams.push(id);
+        showToast('عمل رائع! تم تسجيل الامتحان كمُنجز.');
+      } else {
+        state.solvedExams.splice(idx, 1);
+      }
+      saveState();
+      renderExamsList();
+    }
+
+    // =========================================================
+    // QUICK QUIZ
+    // =========================================================
+    function getFilteredQuiz() {
+      return quizSubjectFilter === 'all' ? QUIZ_QUESTIONS : QUIZ_QUESTIONS.filter(q => q.subject === quizSubjectFilter);
+    }
+
+    function resetQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const pool = getFilteredQuiz();
+      const box = document.getElementById('quizContainer');
+      if (!pool.length) {
+        box.innerHTML = `<p class="text-sm text-center text-[var(--muted-foreground)]">لا توجد أسئلة متاحة حالياً.</p>`;
+        return;
+      }
+
+      if (quizIndex >= pool.length) {
+        const pct = Math.round((quizScore / pool.length) * 100);
+        box.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <div class="text-5xl">${pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '📖'}</div>
+            <h2 class="text-2xl font-extrabold text-[var(--foreground)]">نتيجتك: ${quizScore} / ${pool.length} (${pct}%)</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">
+              ${pct >= 80 ? 'ممتاز جداً! مستواك رائع، استمر في التدرب على الامتحانات الوطنية.' : pct >= 50 ? 'جيد! راجع الدروس التي أخطأت فيها وأعد الاختبار.' : 'لا بأس، هذه فرصة جيدة لمراجعة الملخصات وتثبيت القواعد الأساسية.'}
+            </p>
+            <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">إعادة الاختبار</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = pool[quizIndex];
+      const s = getSubject(item.subject);
+      const progressPct = Math.round(((quizIndex + 1) / pool.length) * 100);
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span class="font-semibold px-2.5 py-1 rounded-full" style="background: color-mix(in srgb, var(${s.colorVar}) 16%, transparent); color: var(${s.colorVar});">${s.name}</span>
+          <span class="text-[var(--muted-foreground)] tabular-nums">السؤال ${quizIndex + 1} من ${pool.length} • النقاط: ${quizScore}</span>
+        </div>
+        <div class="h-1.5 rounded-full bg-[var(--background)] overflow-hidden">
+          <div class="h-full bg-[var(--primary)] rounded-full transition-all duration-300" style="width: ${progressPct}%"></div>
+        </div>
+        <h2 class="text-lg sm:text-xl font-bold text-[var(--foreground)] leading-relaxed pt-1">${item.q}</h2>
+        <div id="quizOptions" class="space-y-2.5">
+          ${item.options.map((opt, idx) => `
+            <button onclick="answerQuiz(${idx})" data-opt="${idx}" class="quiz-opt w-full text-right px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="quizFeedback" class="hidden rounded-xl p-4 text-sm space-y-1 fade-in"></div>
+        <div id="quizNextWrap" class="hidden flex justify-end pt-2">
+          <button onclick="quizIndex++; quizAnswered=false; renderQuiz();" class="px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">
+            ${quizIndex + 1 < pool.length ? 'السؤال التالي ←' : 'عرض النتيجة النهائية'}
+          </button>
+        </div>
+      `;
+    }
+
+    function answerQuiz(idx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const pool = getFilteredQuiz();
+      const item = pool[quizIndex];
+      const isRight = idx === item.correct;
+      if (isRight) quizScore++;
+
+      document.querySelectorAll('.quiz-opt').forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === item.correct) {
+          btn.classList.add('border-[var(--success)]', 'bg-[var(--success)]/15');
+        } else if (i === idx && !isRight) {
+          btn.classList.add('border-[var(--error)]', 'bg-[var(--error)]/15');
+        }
+      });
+
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.remove('hidden');
+      fb.className = `rounded-xl p-4 text-sm space-y-1 fade-in border ${
+        isRight ? 'bg-[var(--success)]/10 border-[var(--success)]/40' : 'bg-[var(--error)]/10 border-[var(--error)]/40'
+      }`;
+      fb.innerHTML = `
+        <div class="font-bold ${isRight ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${isRight ? '✓ إجابة صحيحة!' : '✕ إجابة غير صحيحة'}</div>
+        <p class="text-[var(--foreground)]">${item.explain}</p>
+      `;
+      document.getElementById('quizNextWrap').classList.remove('hidden');
+    }
+
+    // =========================================================
+    // BOOKMARKS
+    // =========================================================
+    function renderBookmarks() {
+      const container = document.getElementById('bookmarksList');
+      const items = LESSONS.filter(l => state.bookmarks.includes(l.id));
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-[var(--card)] border border-[var(--border)] p-10 text-center space-y-3">
+            <div class="text-4xl">☆</div>
+            <h3 class="font-bold text-base text-[var(--foreground)]">قائمة المفضلة فارغة حالياً</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">اضغط على أيقونة النجمة بجانب أي درس لحفظه هنا والعودة إليه بسرعة قبل الامتحان.</p>
+            <button onclick="navigate('lessons')" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">تصفح الدروس</button>
+          </div>
+        `;
+        return;
+      }
+      container.innerHTML = items.map(renderLessonCardHtml).join('');
+    }
+
+    // =========================================================
+    // GLOBAL SEARCH
+    // =========================================================
+    function toggleSearchModal() {
+      const modal = document.getElementById('searchModal');
+      const hidden = modal.classList.toggle('hidden');
+      if (!hidden) {
+        const input = document.getElementById('globalSearchInput');
+        input.focus();
+        runGlobalSearch(input.value);
+      }
+    }
+
+    function runGlobalSearch(raw) {
+      const q = (raw || '').trim().toLowerCase();
+      const box = document.getElementById('globalSearchResults');
+      if (!q) {
+        box.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] text-center py-6">اكتب مثلاً: "النهايات"، "النووي"، "سارتر"، "ATP"، "Passive Voice"...</p>`;
+        return;
+      }
+      const lHits = LESSONS.filter(l => l.title.toLowerCase().includes(q) || l.summary.toLowerCase().includes(q) || l.sections.some(s => s.heading.toLowerCase().includes(q) || s.html.toLowerCase().includes(q)));
+      const eHits = EXAMS.filter(e => e.title.toLowerCase().includes(q) || e.year.includes(q) || e.exercises.some(x => x.title.toLowerCase().includes(q)));
+
+      if (!lHits.length && !eHits.length) {
+        box.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] text-center py-6">لا توجد نتائج مطابقة لـ "${raw}".</p>`;
+        return;
+      }
+
+      let html = '';
+      if (lHits.length) {
+        html += `<div class="text-xs font-bold text-[var(--muted-foreground)] px-2 pt-1">الدروس والملخصات (${lHits.length})</div>`;
+        html += lHits.map(l => {
+          const s = getSubject(l.subject);
+          return `<button onclick="toggleSearchModal(); openLessonDetail('${l.id}')" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--background)] flex items-center justify-between gap-2 transition-colors">
+            <div>
+              <div class="text-sm font-semibold text-[var(--foreground)]">${l.title}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${s.name} • ${l.tag}</div>
+            </div>
+            <span class="text-xs text-[var(--primary)] shrink-0">فتح ←</span>
+          </button>`;
+        }).join('');
+      }
+      if (eHits.length) {
+        html += `<div class="text-xs font-bold text-[var(--muted-foreground)] px-2 pt-3">الامتحانات الوطنية (${eHits.length})</div>`;
+        html += eHits.map(e => {
+          const s = getSubject(e.subject);
+          return `<button onclick="toggleSearchModal(); openExamDetail('${e.id}')" class="w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--background)] flex items-center justify-between gap-2 transition-colors">
+            <div>
+              <div class="text-sm font-semibold text-[var(--foreground)]">${e.title} (${e.year})</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${s.name} • ${e.session}</div>
+            </div>
+            <span class="text-xs text-[var(--primary)] shrink-0">فتح ←</span>
+          </button>`;
+        }).join('');
+      }
+      box.innerHTML = html;
+    }
+
+    // =========================================================
+    // POMODORO TIMER
+    // =========================================================
+    let pomoSeconds = 25 * 60;
+    let pomoRunning = false;
+    let pomoInterval = null;
+    let pomoMode = 'study';
+
+    function togglePomodoroPanel() {
+      document.getElementById('pomodoroPanel').classList.toggle('hidden');
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updatePomoUI() {
+      const str = formatTime(pomoSeconds);
+      document.getElementById('pomoDisplay').textContent = str;
+      document.getElementById('pomoHeaderTime').textContent = str;
+    }
+
+    function setPomoMode(mode) {
+      pomoMode = mode;
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+      pomoSeconds = mode === 'study' ? 25 * 60 : mode === 'short' ? 5 * 60 : 15 * 60;
+      document.getElementById('pomoStartBtn').textContent = 'ابدأ';
+      document.getElementById('pomoStatusText').textContent = mode === 'study' ? 'جلسة تركيز للمراجعة' : 'وقت استراحة قصيرة';
+      ['study', 'short', 'long'].forEach(m => {
+        const el = document.getElementById('pomoMode' + m.charAt(0).toUpperCase() + m.slice(1));
+        const active = m === mode;
+        el.className = `flex-1 py-1.5 rounded-lg text-xs font-medium ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}`;
+      });
+      updatePomoUI();
+    }
+
+    function togglePomoTimer() {
+      if (pomoRunning) {
+        clearInterval(pomoInterval);
+        pomoRunning = false;
+        document.getElementById('pomoStartBtn').textContent = 'استئناف';
+        document.getElementById('pomoStatusText').textContent = 'متوقف مؤقتاً';
+      } else {
+        pomoRunning = true;
+        document.getElementById('pomoStartBtn').textContent = 'إيقاف مؤقت';
+        document.getElementById('pomoStatusText').textContent = pomoMode === 'study' ? 'أنت الآن في وضع التركيز...' : 'استرح قليلاً لتجديد نشاطك';
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            updatePomoUI();
+          } else {
+            clearInterval(pomoInterval);
+            pomoRunning = false;
+            document.getElementById('pomoStartBtn').textContent = 'ابدأ';
+            showToast(pomoMode === 'study' ? 'انتهت جلسة المراجعة! خذ استراحة 5 دقائق.' : 'انتهت الاستراحة! مستعد لجلسة جديدة؟');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetPomoTimer() {
+      setPomoMode(pomoMode);
+    }
+
+    function resetAllProgress() {
+      if (!confirm('هل تريد مسح سجل الدروس المتقنة والمفضلة؟')) return;
+      state = { completedLessons: [], bookmarks: [], solvedExams: [] };
+      saveState();
+      renderHome();
+      showToast('تم مسح سجل التقدم بنجاح.');
+    }
+
+    // Keyboard shortcut: Escape closes search modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('searchModal').classList.add('hidden');
+        document.getElementById('pomodoroPanel').classList.add('hidden');
+      }
+    });
+
+    // Init
+    navigate('home');
+  </script>
+</body>
+</html>
